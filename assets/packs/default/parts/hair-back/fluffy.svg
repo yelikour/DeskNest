@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
+  <path d="M74 88 C72 46 98 32 128 32 C158 32 184 46 182 88 L184 110 C185 122 177 128 166 126 L90 126 C79 128 71 122 72 110 Z" fill="{{hair}}" stroke="{{hairDark}}" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+  <circle cx="60" cy="78" r="12" fill="{{hair}}" stroke="{{hairDark}}" stroke-width="2.4"/>
+  <circle cx="56" cy="100" r="12" fill="{{hair}}" stroke="{{hairDark}}" stroke-width="2.4"/>
+  <circle cx="62" cy="122" r="11" fill="{{hair}}" stroke="{{hairDark}}" stroke-width="2.4"/>
+  <circle cx="80" cy="134" r="10" fill="{{hair}}" stroke="{{hairDark}}" stroke-width="2.4"/>
+  <circle cx="196" cy="78" r="12" fill="{{hair}}" stroke="{{hairDark}}" stroke-width="2.4"/>
+  <circle cx="200" cy="100" r="12" fill="{{hair}}" stroke="{{hairDark}}" stroke-width="2.4"/>
+  <circle cx="194" cy="122" r="11" fill="{{hair}}" stroke="{{hairDark}}" stroke-width="2.4"/>
+  <circle cx="176" cy="134" r="10" fill="{{hair}}" stroke="{{hairDark}}" stroke-width="2.4"/>
+</svg>

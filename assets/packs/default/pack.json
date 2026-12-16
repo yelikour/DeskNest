@@ -1,0 +1,1014 @@
+{
+  "format": 1,
+  "id": "default",
+  "name": "DeskNest Base Pack",
+  "version": "0.1.0",
+  "author": "DeskNest contributors",
+  "license": "CC0-1.0",
+  "width": 256,
+  "height": 256,
+  "origin": {
+    "x": 128,
+    "y": 240
+  },
+  "faceAnchor": {
+    "x": 128,
+    "y": 92
+  },
+  "neck": {
+    "x": 128,
+    "y": 142
+  },
+  "pivots": {
+    "armL": {
+      "x": 92,
+      "y": 152
+    },
+    "armR": {
+      "x": 164,
+      "y": 152
+    }
+  },
+  "palettes": {
+    "skin": [
+      "#ffe9dc",
+      "#f6d0b5",
+      "#e5b38f",
+      "#c98a62",
+      "#9c6644",
+      "#6f4a2f"
+    ],
+    "hair": [
+      "#6a5acd",
+      "#3a2f5c",
+      "#8a5a3c",
+      "#e9c46a",
+      "#f28c5b",
+      "#ff7fa8",
+      "#9b5de5",
+      "#4ea8de",
+      "#e9ecef",
+      "#2ec4b6"
+    ],
+    "eye": [
+      "#3a2f5c",
+      "#7a1f2b",
+      "#1f6f8b",
+      "#3a7d44",
+      "#6a4c93",
+      "#b5541c"
+    ],
+    "accent": [
+      "#7fd1ae",
+      "#ff9fb0",
+      "#8ecae6",
+      "#ffd166",
+      "#c77dff",
+      "#f4a261",
+      "#9fd356",
+      "#e0aaff"
+    ]
+  },
+  "props": {
+    "desk": "props/desk.svg",
+    "laptop": "props/laptop.svg",
+    "sign": "props/sign.svg"
+  },
+  "expressions": {
+    "happy": "expressions/happy.svg",
+    "smile": "expressions/smile.svg",
+    "wink": "expressions/wink.svg",
+    "shy": "expressions/shy.svg",
+    "angry": "expressions/angry.svg",
+    "sad": "expressions/sad.svg",
+    "surprise": "expressions/surprise.svg",
+    "confused": "expressions/confused.svg",
+    "proud": "expressions/proud.svg",
+    "sleepy": "expressions/sleepy.svg",
+    "dizzy": "expressions/dizzy.svg",
+    "starstruck": "expressions/starstruck.svg"
+  },
+  "emotes": {
+    "heart": "emotes/heart.svg",
+    "sparkle": "emotes/sparkle.svg",
+    "zzz": "emotes/zzz.svg",
+    "anger": "emotes/anger.svg",
+    "sweat": "emotes/sweat.svg",
+    "music": "emotes/music.svg",
+    "exclamation": "emotes/exclamation.svg",
+    "question": "emotes/question.svg",
+    "star": "emotes/star.svg",
+    "drop": "emotes/drop.svg",
+    "idea": "emotes/idea.svg"
+  },
+  "parts": [
+    {
+      "name": "body/chibi",
+      "slot": "body",
+      "file": "parts/body/chibi.svg",
+      "rarity": "N",
+      "tint": "skin",
+      "layer": 10,
+      "starter": true,
+      "source": "starter",
+      "set": "everyday"
+    },
+    {
+      "name": "body/slim",
+      "slot": "body",
+      "file": "parts/body/slim.svg",
+      "rarity": "R",
+      "tint": "skin",
+      "layer": 10,
+      "set": "everyday"
+    },
+    {
+      "name": "armL/chibi",
+      "slot": "armL",
+      "file": "parts/armL/chibi.svg",
+      "rarity": "N",
+      "tint": "skin",
+      "layer": 10,
+      "starter": true,
+      "source": "starter",
+      "set": "everyday"
+    },
+    {
+      "name": "armL/slender",
+      "slot": "armL",
+      "file": "parts/armL/slender.svg",
+      "rarity": "R",
+      "tint": "skin",
+      "layer": 10,
+      "set": "everyday"
+    },
+    {
+      "name": "face/round",
+      "slot": "face",
+      "file": "parts/face/round.svg",
+      "rarity": "N",
+      "tint": "skin",
+      "layer": 10,
+      "starter": true,
+      "source": "starter",
+      "set": "everyday"
+    },
+    {
+      "name": "face/oval",
+      "slot": "face",
+      "file": "parts/face/oval.svg",
+      "rarity": "R",
+      "tint": "skin",
+      "layer": 10,
+      "set": "everyday"
+    },
+    {
+      "name": "face/squishy",
+      "slot": "face",
+      "file": "parts/face/squishy.svg",
+      "rarity": "R",
+      "tint": "skin",
+      "layer": 10,
+      "set": "everyday"
+    },
+    {
+      "name": "eyes/dot",
+      "slot": "eyes",
+      "file": "parts/eyes/dot.svg",
+      "rarity": "N",
+      "tint": "eye",
+      "layer": 40,
+      "starter": true,
+      "source": "starter",
+      "set": "everyday"
+    },
+    {
+      "name": "eyes/oval",
+      "slot": "eyes",
+      "file": "parts/eyes/oval.svg",
+      "rarity": "N",
+      "tint": "eye",
+      "layer": 40,
+      "set": "everyday"
+    },
+    {
+      "name": "eyes/sleepy",
+      "slot": "eyes",
+      "file": "parts/eyes/sleepy.svg",
+      "rarity": "N",
+      "tint": "eye",
+      "layer": 40,
+      "set": "everyday"
+    },
+    {
+      "name": "eyes/cat",
+      "slot": "eyes",
+      "file": "parts/eyes/cat.svg",
+      "rarity": "R",
+      "tint": "eye",
+      "layer": 40,
+      "set": "animal"
+    },
+    {
+      "name": "eyes/star",
+      "slot": "eyes",
+      "file": "parts/eyes/star.svg",
+      "rarity": "S",
+      "tint": "eye",
+      "layer": 40,
+      "set": "celestial"
+    },
+    {
+      "name": "eyes/sparkle",
+      "slot": "eyes",
+      "file": "parts/eyes/sparkle.svg",
+      "rarity": "SS",
+      "tint": "eye",
+      "layer": 40,
+      "set": "celestial"
+    },
+    {
+      "name": "brows/soft",
+      "slot": "brows",
+      "file": "parts/brows/soft.svg",
+      "rarity": "N",
+      "tint": "hair",
+      "layer": 50,
+      "starter": true,
+      "source": "starter",
+      "set": "everyday"
+    },
+    {
+      "name": "brows/worried",
+      "slot": "brows",
+      "file": "parts/brows/worried.svg",
+      "rarity": "N",
+      "tint": "hair",
+      "layer": 50,
+      "set": "everyday"
+    },
+    {
+      "name": "brows/angry",
+      "slot": "brows",
+      "file": "parts/brows/angry.svg",
+      "rarity": "N",
+      "tint": "hair",
+      "layer": 50,
+      "set": "everyday"
+    },
+    {
+      "name": "brows/thick",
+      "slot": "brows",
+      "file": "parts/brows/thick.svg",
+      "rarity": "R",
+      "tint": "hair",
+      "layer": 50,
+      "set": "everyday"
+    },
+    {
+      "name": "mouth/smile",
+      "slot": "mouth",
+      "file": "parts/mouth/smile.svg",
+      "rarity": "N",
+      "tint": "none",
+      "layer": 30,
+      "starter": true,
+      "source": "starter",
+      "set": "everyday"
+    },
+    {
+      "name": "mouth/open-laugh",
+      "slot": "mouth",
+      "file": "parts/mouth/open-laugh.svg",
+      "rarity": "N",
+      "tint": "none",
+      "layer": 30,
+      "set": "everyday"
+    },
+    {
+      "name": "mouth/cat",
+      "slot": "mouth",
+      "file": "parts/mouth/cat.svg",
+      "rarity": "N",
+      "tint": "none",
+      "layer": 30,
+      "set": "animal"
+    },
+    {
+      "name": "mouth/flat",
+      "slot": "mouth",
+      "file": "parts/mouth/flat.svg",
+      "rarity": "N",
+      "tint": "none",
+      "layer": 30,
+      "set": "everyday"
+    },
+    {
+      "name": "mouth/grin",
+      "slot": "mouth",
+      "file": "parts/mouth/grin.svg",
+      "rarity": "R",
+      "tint": "none",
+      "layer": 30,
+      "set": "everyday"
+    },
+    {
+      "name": "mouth/tongue",
+      "slot": "mouth",
+      "file": "parts/mouth/tongue.svg",
+      "rarity": "R",
+      "tint": "none",
+      "layer": 30,
+      "set": "everyday"
+    },
+    {
+      "name": "blush/round",
+      "slot": "blush",
+      "file": "parts/blush/round.svg",
+      "rarity": "N",
+      "tint": "none",
+      "layer": 20,
+      "starter": false,
+      "source": "gacha",
+      "set": "everyday"
+    },
+    {
+      "name": "blush/lines",
+      "slot": "blush",
+      "file": "parts/blush/lines.svg",
+      "rarity": "N",
+      "tint": "none",
+      "layer": 20,
+      "set": "everyday"
+    },
+    {
+      "name": "blush/hearts",
+      "slot": "blush",
+      "file": "parts/blush/hearts.svg",
+      "rarity": "R",
+      "tint": "none",
+      "layer": 20,
+      "set": "everyday"
+    },
+    {
+      "name": "hair-back/bob-back",
+      "slot": "hairBack",
+      "file": "parts/hair-back/bob-back.svg",
+      "rarity": "N",
+      "tint": "hair",
+      "layer": 30,
+      "starter": true,
+      "source": "starter",
+      "set": "everyday"
+    },
+    {
+      "name": "hair-back/short-back",
+      "slot": "hairBack",
+      "file": "parts/hair-back/short-back.svg",
+      "rarity": "N",
+      "tint": "hair",
+      "layer": 30,
+      "set": "everyday"
+    },
+    {
+      "name": "hair-back/long",
+      "slot": "hairBack",
+      "file": "parts/hair-back/long.svg",
+      "rarity": "N",
+      "tint": "hair",
+      "layer": 30,
+      "set": "everyday"
+    },
+    {
+      "name": "hair-back/twintails",
+      "slot": "hairBack",
+      "file": "parts/hair-back/twintails.svg",
+      "rarity": "R",
+      "tint": "hair",
+      "layer": 30,
+      "set": "everyday"
+    },
+    {
+      "name": "hair-back/ponytail",
+      "slot": "hairBack",
+      "file": "parts/hair-back/ponytail.svg",
+      "rarity": "R",
+      "tint": "hair",
+      "layer": 30,
+      "set": "everyday"
+    },
+    {
+      "name": "hair-back/fluffy",
+      "slot": "hairBack",
+      "file": "parts/hair-back/fluffy.svg",
+      "rarity": "S",
+      "tint": "hair",
+      "layer": 30,
+      "set": "animal"
+    },
+    {
+      "name": "hair-back/floor-length",
+      "slot": "hairBack",
+      "file": "parts/hair-back/floor-length.svg",
+      "rarity": "SS",
+      "tint": "hair",
+      "layer": 30,
+      "set": "royal"
+    },
+    {
+      "name": "hair-front/bob",
+      "slot": "hairFront",
+      "file": "parts/hair-front/bob.svg",
+      "rarity": "N",
+      "tint": "hair",
+      "layer": 80,
+      "starter": true,
+      "source": "starter",
+      "set": "everyday"
+    },
+    {
+      "name": "hair-front/straight-bangs",
+      "slot": "hairFront",
+      "file": "parts/hair-front/straight-bangs.svg",
+      "rarity": "N",
+      "tint": "hair",
+      "layer": 80,
+      "set": "everyday"
+    },
+    {
+      "name": "hair-front/side-swept",
+      "slot": "hairFront",
+      "file": "parts/hair-front/side-swept.svg",
+      "rarity": "N",
+      "tint": "hair",
+      "layer": 80,
+      "set": "everyday"
+    },
+    {
+      "name": "hair-front/spiky",
+      "slot": "hairFront",
+      "file": "parts/hair-front/spiky.svg",
+      "rarity": "N",
+      "tint": "hair",
+      "layer": 80,
+      "set": "sporty"
+    },
+    {
+      "name": "hair-front/short-crop",
+      "slot": "hairFront",
+      "file": "parts/hair-front/short-crop.svg",
+      "rarity": "N",
+      "tint": "hair",
+      "layer": 80,
+      "set": "everyday"
+    },
+    {
+      "name": "hair-front/curly",
+      "slot": "hairFront",
+      "file": "parts/hair-front/curly.svg",
+      "rarity": "R",
+      "tint": "hair",
+      "layer": 80,
+      "set": "everyday"
+    },
+    {
+      "name": "hair-front/hime-cut",
+      "slot": "hairFront",
+      "file": "parts/hair-front/hime-cut.svg",
+      "rarity": "R",
+      "tint": "hair",
+      "layer": 80,
+      "set": "royal"
+    },
+    {
+      "name": "hair-front/flame-mohawk",
+      "slot": "hairFront",
+      "file": "parts/hair-front/flame-mohawk.svg",
+      "rarity": "S",
+      "tint": "hair",
+      "layer": 80,
+      "set": "sporty"
+    },
+    {
+      "name": "sidelocks/long",
+      "slot": "sidelocks",
+      "file": "parts/sidelocks/long.svg",
+      "rarity": "N",
+      "tint": "hair",
+      "layer": 70,
+      "set": "everyday"
+    },
+    {
+      "name": "sidelocks/short",
+      "slot": "sidelocks",
+      "file": "parts/sidelocks/short.svg",
+      "rarity": "N",
+      "tint": "hair",
+      "layer": 70,
+      "set": "everyday"
+    },
+    {
+      "name": "ahoge/curl",
+      "slot": "ahoge",
+      "file": "parts/ahoge/curl.svg",
+      "rarity": "N",
+      "tint": "hair",
+      "layer": 85,
+      "set": "everyday"
+    },
+    {
+      "name": "ahoge/heart",
+      "slot": "ahoge",
+      "file": "parts/ahoge/heart.svg",
+      "rarity": "R",
+      "tint": "hair",
+      "layer": 85,
+      "set": "everyday"
+    },
+    {
+      "name": "ahoge/lightning",
+      "slot": "ahoge",
+      "file": "parts/ahoge/lightning.svg",
+      "rarity": "S",
+      "tint": "hair",
+      "layer": 85,
+      "set": "sporty"
+    },
+    {
+      "name": "ears/cat",
+      "slot": "ears",
+      "file": "parts/ears/cat.svg",
+      "rarity": "N",
+      "tint": "hair",
+      "layer": 60,
+      "set": "animal"
+    },
+    {
+      "name": "ears/bear",
+      "slot": "ears",
+      "file": "parts/ears/bear.svg",
+      "rarity": "N",
+      "tint": "hair",
+      "layer": 60,
+      "set": "animal"
+    },
+    {
+      "name": "ears/fox",
+      "slot": "ears",
+      "file": "parts/ears/fox.svg",
+      "rarity": "N",
+      "tint": "hair",
+      "layer": 60,
+      "set": "animal"
+    },
+    {
+      "name": "ears/bunny",
+      "slot": "ears",
+      "file": "parts/ears/bunny.svg",
+      "rarity": "R",
+      "tint": "hair",
+      "layer": 60,
+      "set": "animal"
+    },
+    {
+      "name": "ears/elf",
+      "slot": "ears",
+      "file": "parts/ears/elf.svg",
+      "rarity": "R",
+      "tint": "skin",
+      "layer": 60,
+      "set": "everyday"
+    },
+    {
+      "name": "ears/dragon-horn",
+      "slot": "ears",
+      "file": "parts/ears/dragon-horn.svg",
+      "rarity": "S",
+      "tint": "accent",
+      "layer": 60,
+      "set": "celestial"
+    },
+    {
+      "name": "hat/beanie",
+      "slot": "hat",
+      "file": "parts/hat/beanie.svg",
+      "rarity": "N",
+      "tint": "accent",
+      "layer": 100,
+      "set": "everyday"
+    },
+    {
+      "name": "hat/bucket",
+      "slot": "hat",
+      "file": "parts/hat/bucket.svg",
+      "rarity": "N",
+      "tint": "accent",
+      "layer": 100,
+      "set": "everyday"
+    },
+    {
+      "name": "hat/beret",
+      "slot": "hat",
+      "file": "parts/hat/beret.svg",
+      "rarity": "R",
+      "tint": "accent",
+      "layer": 100,
+      "set": "scholar"
+    },
+    {
+      "name": "hat/straw",
+      "slot": "hat",
+      "file": "parts/hat/straw.svg",
+      "rarity": "R",
+      "tint": "none",
+      "layer": 100,
+      "set": "everyday"
+    },
+    {
+      "name": "hat/witch",
+      "slot": "hat",
+      "file": "parts/hat/witch.svg",
+      "rarity": "S",
+      "tint": "none",
+      "layer": 100,
+      "set": "witch"
+    },
+    {
+      "name": "hat/headphones",
+      "slot": "hat",
+      "file": "parts/hat/headphones.svg",
+      "rarity": "S",
+      "tint": "accent",
+      "layer": 100,
+      "set": "everyday"
+    },
+    {
+      "name": "hat/crown",
+      "slot": "hat",
+      "file": "parts/hat/crown.svg",
+      "rarity": "SS",
+      "tint": "none",
+      "layer": 100,
+      "set": "royal"
+    },
+    {
+      "name": "glasses/round",
+      "slot": "glasses",
+      "file": "parts/glasses/round.svg",
+      "rarity": "N",
+      "tint": "none",
+      "layer": 90,
+      "set": "scholar"
+    },
+    {
+      "name": "glasses/half-moon",
+      "slot": "glasses",
+      "file": "parts/glasses/half-moon.svg",
+      "rarity": "N",
+      "tint": "none",
+      "layer": 90,
+      "set": "scholar"
+    },
+    {
+      "name": "glasses/sunglasses",
+      "slot": "glasses",
+      "file": "parts/glasses/sunglasses.svg",
+      "rarity": "R",
+      "tint": "accent",
+      "layer": 90,
+      "set": "sporty"
+    },
+    {
+      "name": "glasses/star",
+      "slot": "glasses",
+      "file": "parts/glasses/star.svg",
+      "rarity": "S",
+      "tint": "accent",
+      "layer": 90,
+      "set": "celestial"
+    },
+    {
+      "name": "hair-accessory/clip",
+      "slot": "hairAccessory",
+      "file": "parts/hair-accessory/clip.svg",
+      "rarity": "N",
+      "tint": "accent",
+      "layer": 110,
+      "set": "everyday"
+    },
+    {
+      "name": "hair-accessory/flower",
+      "slot": "hairAccessory",
+      "file": "parts/hair-accessory/flower.svg",
+      "rarity": "N",
+      "tint": "accent",
+      "layer": 110,
+      "set": "everyday"
+    },
+    {
+      "name": "hair-accessory/ribbon",
+      "slot": "hairAccessory",
+      "file": "parts/hair-accessory/ribbon.svg",
+      "rarity": "R",
+      "tint": "accent",
+      "layer": 110,
+      "set": "everyday"
+    },
+    {
+      "name": "hair-accessory/orb-pair",
+      "slot": "hairAccessory",
+      "file": "parts/hair-accessory/orb-pair.svg",
+      "rarity": "R",
+      "tint": "accent",
+      "layer": 110,
+      "set": "celestial"
+    },
+    {
+      "name": "tops/tshirt",
+      "slot": "tops",
+      "file": "parts/tops/tshirt.svg",
+      "rarity": "N",
+      "tint": "accent",
+      "layer": 30,
+      "starter": true,
+      "source": "starter",
+      "set": "everyday"
+    },
+    {
+      "name": "tops/hoodie",
+      "slot": "tops",
+      "file": "parts/tops/hoodie.svg",
+      "rarity": "N",
+      "tint": "accent",
+      "layer": 30,
+      "set": "everyday"
+    },
+    {
+      "name": "tops/sweater",
+      "slot": "tops",
+      "file": "parts/tops/sweater.svg",
+      "rarity": "N",
+      "tint": "accent",
+      "layer": 30,
+      "set": "everyday"
+    },
+    {
+      "name": "tops/sailor",
+      "slot": "tops",
+      "file": "parts/tops/sailor.svg",
+      "rarity": "R",
+      "tint": "none",
+      "layer": 30,
+      "set": "sailor"
+    },
+    {
+      "name": "tops/suit",
+      "slot": "tops",
+      "file": "parts/tops/suit.svg",
+      "rarity": "R",
+      "tint": "none",
+      "layer": 30,
+      "set": "scholar"
+    },
+    {
+      "name": "tops/kimono-style",
+      "slot": "tops",
+      "file": "parts/tops/kimono-style.svg",
+      "rarity": "S",
+      "tint": "accent",
+      "layer": 30,
+      "set": "everyday"
+    },
+    {
+      "name": "tops/capelet",
+      "slot": "tops",
+      "file": "parts/tops/capelet.svg",
+      "rarity": "S",
+      "tint": "accent",
+      "layer": 30,
+      "set": "royal"
+    },
+    {
+      "name": "sleeves/short",
+      "slot": "sleeves",
+      "file": "parts/sleeves/short.svg",
+      "rarity": "N",
+      "tint": "accent",
+      "layer": 20,
+      "starter": true,
+      "source": "starter",
+      "set": "everyday"
+    },
+    {
+      "name": "sleeves/long",
+      "slot": "sleeves",
+      "file": "parts/sleeves/long.svg",
+      "rarity": "N",
+      "tint": "accent",
+      "layer": 20,
+      "set": "everyday"
+    },
+    {
+      "name": "sleeves/puff",
+      "slot": "sleeves",
+      "file": "parts/sleeves/puff.svg",
+      "rarity": "R",
+      "tint": "accent",
+      "layer": 20,
+      "set": "everyday"
+    },
+    {
+      "name": "bottoms/shorts",
+      "slot": "bottoms",
+      "file": "parts/bottoms/shorts.svg",
+      "rarity": "N",
+      "tint": "hair",
+      "layer": 20,
+      "starter": true,
+      "source": "starter",
+      "set": "everyday"
+    },
+    {
+      "name": "bottoms/skirt",
+      "slot": "bottoms",
+      "file": "parts/bottoms/skirt.svg",
+      "rarity": "N",
+      "tint": "accent",
+      "layer": 20,
+      "set": "everyday"
+    },
+    {
+      "name": "bottoms/pants",
+      "slot": "bottoms",
+      "file": "parts/bottoms/pants.svg",
+      "rarity": "N",
+      "tint": "eye",
+      "layer": 20,
+      "set": "sporty"
+    },
+    {
+      "name": "bottoms/pleated",
+      "slot": "bottoms",
+      "file": "parts/bottoms/pleated.svg",
+      "rarity": "R",
+      "tint": "accent",
+      "layer": 20,
+      "set": "sailor"
+    },
+    {
+      "name": "bottoms/overalls",
+      "slot": "bottoms",
+      "file": "parts/bottoms/overalls.svg",
+      "rarity": "S",
+      "tint": "accent",
+      "layer": 20,
+      "set": "everyday"
+    },
+    {
+      "name": "shoes/sneakers",
+      "slot": "shoes",
+      "file": "parts/shoes/sneakers.svg",
+      "rarity": "N",
+      "tint": "accent",
+      "layer": 40,
+      "starter": true,
+      "source": "starter",
+      "set": "everyday"
+    },
+    {
+      "name": "shoes/sandals",
+      "slot": "shoes",
+      "file": "parts/shoes/sandals.svg",
+      "rarity": "N",
+      "tint": "none",
+      "layer": 40,
+      "set": "everyday"
+    },
+    {
+      "name": "shoes/mary-janes",
+      "slot": "shoes",
+      "file": "parts/shoes/mary-janes.svg",
+      "rarity": "N",
+      "tint": "accent",
+      "layer": 40,
+      "set": "everyday"
+    },
+    {
+      "name": "shoes/boots",
+      "slot": "shoes",
+      "file": "parts/shoes/boots.svg",
+      "rarity": "R",
+      "tint": "eye",
+      "layer": 40,
+      "set": "everyday"
+    },
+    {
+      "name": "shoes/roller-skates",
+      "slot": "shoes",
+      "file": "parts/shoes/roller-skates.svg",
+      "rarity": "S",
+      "tint": "accent",
+      "layer": 40,
+      "set": "sporty"
+    },
+    {
+      "name": "tail/cat",
+      "slot": "tail",
+      "file": "parts/tail/cat.svg",
+      "rarity": "N",
+      "tint": "hair",
+      "layer": 20,
+      "set": "animal"
+    },
+    {
+      "name": "tail/fox",
+      "slot": "tail",
+      "file": "parts/tail/fox.svg",
+      "rarity": "N",
+      "tint": "hair",
+      "layer": 20,
+      "set": "animal"
+    },
+    {
+      "name": "tail/pony",
+      "slot": "tail",
+      "file": "parts/tail/pony.svg",
+      "rarity": "R",
+      "tint": "hair",
+      "layer": 20,
+      "set": "animal"
+    },
+    {
+      "name": "tail/devil",
+      "slot": "tail",
+      "file": "parts/tail/devil.svg",
+      "rarity": "R",
+      "tint": "accent",
+      "layer": 20,
+      "set": "witch"
+    },
+    {
+      "name": "tail/fish",
+      "slot": "tail",
+      "file": "parts/tail/fish.svg",
+      "rarity": "S",
+      "tint": "accent",
+      "layer": 20,
+      "set": "celestial"
+    },
+    {
+      "name": "tail/shooting-star",
+      "slot": "tail",
+      "file": "parts/tail/shooting-star.svg",
+      "rarity": "SS",
+      "tint": "accent",
+      "layer": 20,
+      "set": "celestial"
+    },
+    {
+      "name": "wings/angel",
+      "slot": "wings",
+      "file": "parts/wings/angel.svg",
+      "rarity": "R",
+      "tint": "none",
+      "layer": 10,
+      "set": "celestial"
+    },
+    {
+      "name": "wings/devil",
+      "slot": "wings",
+      "file": "parts/wings/devil.svg",
+      "rarity": "R",
+      "tint": "none",
+      "layer": 10,
+      "set": "witch"
+    },
+    {
+      "name": "wings/fairy",
+      "slot": "wings",
+      "file": "parts/wings/fairy.svg",
+      "rarity": "S",
+      "tint": "accent",
+      "layer": 10,
+      "set": "celestial"
+    },
+    {
+      "name": "halo/ring",
+      "slot": "halo",
+      "file": "parts/halo/ring.svg",
+      "rarity": "S",
+      "tint": "none",
+      "layer": 10,
+      "set": "celestial"
+    },
+    {
+      "name": "halo/heart-halo",
+      "slot": "halo",
+      "file": "parts/halo/heart-halo.svg",
+      "rarity": "SS",
+      "tint": "none",
+      "layer": 10,
+      "set": "celestial"
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+# Godot
+.godot/
+*.translation
+export_presets.cfg.bak
+
+# .NET / C#
+bin/
+obj/
+*.user
+*.suo
+.vs/
+project.lock.json
+
+# Build output
+build/
+export/
+release/
+
+# User content & local art packs (never commit uploads)
+assets/packs/*-local/
+*.local.json
+
+# Tools / caches
+.tools/
+.cache/
+coverage/
+TestResults/
+*.log
+
+# OS / editor
+.DS_Store
+Thumbs.db
+desktop.ini
+.idea/
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+
+# Godot keeps a copy of the project file when it rewrites it
+*.csproj.old
+
+# Python
+__pycache__/
+*.pyc

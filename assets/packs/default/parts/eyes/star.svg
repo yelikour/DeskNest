@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
+  <path d="M106 85.5 L108.82 93.12 L116.94 93.45 L110.57 98.48 L112.76 106.3 L106 101.8 L99.24 106.3 L101.43 98.48 L95.06 93.45 L103.18 93.12 Z" fill="{{tint}}" stroke="{{tintDark}}" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M150 85.5 L152.82 93.12 L160.94 93.45 L154.57 98.48 L156.76 106.3 L150 101.8 L143.24 106.3 L145.43 98.48 L139.06 93.45 L147.18 93.12 Z" fill="{{tint}}" stroke="{{tintDark}}" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+  <circle cx="103.5" cy="94" r="2.3" fill="#ffffff"/>
+  <circle cx="147.5" cy="94" r="2.3" fill="#ffffff"/>
+</svg>

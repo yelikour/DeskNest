@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
+  <path d="M106 80 L110.23 91.18 L122.17 91.75 L112.85 99.22 L115.99 110.75 L106 104.2 L96.01 110.75 L99.15 99.22 L89.83 91.75 L101.77 91.18 Z" fill="#ffffff" opacity="0.3" fill="none" stroke="{{accentDark}}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <g transform="translate(256,0) scale(-1,1)"><path d="M106 80 L110.23 91.18 L122.17 91.75 L112.85 99.22 L115.99 110.75 L106 104.2 L96.01 110.75 L99.15 99.22 L89.83 91.75 L101.77 91.18 Z" fill="#ffffff" opacity="0.3" fill="none" stroke="{{accentDark}}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></g>
+  <path d="M106 88.5 L108.12 94.09 L114.08 94.37 L109.42 98.11 L111 103.88 L106 100.6 L101 103.88 L102.58 98.11 L97.92 94.37 L103.88 94.09 Z" fill="{{accent}}" stroke="{{accentDark}}" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+  <g transform="translate(256,0) scale(-1,1)"><path d="M106 88.5 L108.12 94.09 L114.08 94.37 L109.42 98.11 L111 103.88 L106 100.6 L101 103.88 L102.58 98.11 L97.92 94.37 L103.88 94.09 Z" fill="{{accent}}" stroke="{{accentDark}}" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/></g>
+  <path d="M121 90 Q128 85 135 90" fill="none" stroke="{{accentDark}}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

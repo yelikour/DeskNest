@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
+  <path d="M102 142 C111 134 145 134 154 142 L161 188 C162 197 156 202 147 202 L109 202 C100 202 94 197 95 188 Z" fill="#4a5568" stroke="#323b4c" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M116 141 L128 158 L140 141 C136 135 132 133 128 133 C124 133 120 135 116 141 Z" fill="#f2f5fa" stroke="#323b4c" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M114 141 L122 152 L118 164" fill="none" stroke="#323b4c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M142 141 L134 152 L138 164" fill="none" stroke="#323b4c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M128 151 L117 145 L117 157 Z" fill="#e05a6d" stroke="#b53f52" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M128 151 L139 145 L139 157 Z" fill="#e05a6d" stroke="#b53f52" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+  <rect x="125" y="147" width="6" height="8" rx="2" fill="#e05a6d" stroke="#b53f52" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <circle cx="128" cy="180" r="1.8" fill="#23293a"/>
+  <circle cx="128" cy="190" r="1.8" fill="#23293a"/>
+</svg>

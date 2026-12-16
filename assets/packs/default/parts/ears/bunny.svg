@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
+<g transform="rotate(-8 91 48)">  <ellipse cx="91" cy="26" rx="9.5" ry="24" fill="{{hair}}" stroke="{{hairDark}}" stroke-width="2.4" stroke-linejoin="round"/></g>
+<g transform="rotate(-8 91 48)">  <ellipse cx="91" cy="29" rx="4.5" ry="16" fill="#ffb0c0"/></g>
+<g transform="rotate(8 165 48)">  <ellipse cx="165" cy="26" rx="9.5" ry="24" fill="{{hair}}" stroke="{{hairDark}}" stroke-width="2.4" stroke-linejoin="round"/></g>
+<g transform="rotate(8 165 48)">  <ellipse cx="165" cy="29" rx="4.5" ry="16" fill="#ffb0c0"/></g>
+</svg>

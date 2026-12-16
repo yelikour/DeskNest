@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
+  <path d="M101 200 L123 200 L123 226 C126 229 128 232 128 236 C128 240 99 240 99 235 C99 230 101 227 101 222 Z" fill="{{eye}}" stroke="{{eyeDark}}" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+  <rect x="99" y="197" width="26" height="8" rx="4" fill="{{eye}}" stroke="{{eyeDark}}" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M104 210 L120 210" fill="none" stroke="{{eyeDark}}" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" opacity="0.6"/>
+  <path d="M104 217 L120 217" fill="none" stroke="{{eyeDark}}" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" opacity="0.6"/>
+<g transform="translate(256,0) scale(-1,1)">  <path d="M101 200 L123 200 L123 226 C126 229 128 232 128 236 C128 240 99 240 99 235 C99 230 101 227 101 222 Z" fill="{{eye}}" stroke="{{eyeDark}}" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/></g>
+<g transform="translate(256,0) scale(-1,1)">  <rect x="99" y="197" width="26" height="8" rx="4" fill="{{eye}}" stroke="{{eyeDark}}" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/></g>
+<g transform="translate(256,0) scale(-1,1)">  <path d="M104 210 L120 210" fill="none" stroke="{{eyeDark}}" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" opacity="0.6"/></g>
+<g transform="translate(256,0) scale(-1,1)">  <path d="M104 217 L120 217" fill="none" stroke="{{eyeDark}}" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" opacity="0.6"/></g>
+</svg>

@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
+<g transform="translate(166,62) rotate(-28)">
+    <rect x="-12" y="-4" width="24" height="8" rx="4" fill="{{accent}}" stroke="{{accentDark}}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+    <path d="M-4 -4 L-4 4" fill="none" stroke="{{accentDark}}" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" opacity="0.7"/>
+    <path d="M4 -4 L4 4" fill="none" stroke="{{accentDark}}" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" opacity="0.7"/>
+</g>
+</svg>

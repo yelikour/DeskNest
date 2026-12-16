@@ -1,0 +1,3 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
+  <path d="M74 96 C70 44 96 32 128 32 C160 32 186 44 182 96 L170 80 L162 100 L150 76 L138 100 L126 78 L114 100 L102 78 L92 100 L84 82 Z" fill="{{hair}}" stroke="{{hairDark}}" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+</svg>

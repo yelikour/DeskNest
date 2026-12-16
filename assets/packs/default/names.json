@@ -1,0 +1,870 @@
+{
+  "part.body.chibi": {
+    "zh-CN": "团子身体",
+    "en": "Chibi Body",
+    "ja": "だんごボディ",
+    "ko": "치비 몸",
+    "zh-TW": "團子身體"
+  },
+  "part.body.slim": {
+    "zh-CN": "纤细身体",
+    "en": "Slim Body",
+    "ja": "すらっとボディ",
+    "ko": "슬림 몸",
+    "zh-TW": "纖細身體"
+  },
+  "part.armL.chibi": {
+    "zh-CN": "团子手臂",
+    "en": "Chibi Arm",
+    "ja": "だんごアーム",
+    "ko": "치비 팔",
+    "zh-TW": "團子手臂"
+  },
+  "part.armL.slender": {
+    "zh-CN": "纤细手臂",
+    "en": "Slender Arm",
+    "ja": "すらっとアーム",
+    "ko": "가녀린 팔",
+    "zh-TW": "纖細手臂"
+  },
+  "part.face.round": {
+    "zh-CN": "圆圆脸",
+    "en": "Round Face",
+    "ja": "まるまる顔",
+    "ko": "동그란 얼굴",
+    "zh-TW": "圓圓臉"
+  },
+  "part.face.oval": {
+    "zh-CN": "鹅蛋脸",
+    "en": "Oval Face",
+    "ja": "たまご顔",
+    "ko": "계란형 얼굴",
+    "zh-TW": "鵝蛋臉"
+  },
+  "part.face.squishy": {
+    "zh-CN": "软软脸",
+    "en": "Squishy Face",
+    "ja": "ぷにぷに顔",
+    "ko": "말랑말랑 얼굴",
+    "zh-TW": "軟軟臉"
+  },
+  "part.eyes.dot": {
+    "zh-CN": "豆豆眼",
+    "en": "Dot Eyes",
+    "ja": "てんてん目",
+    "ko": "콩알 눈",
+    "zh-TW": "豆豆眼"
+  },
+  "part.eyes.oval": {
+    "zh-CN": "椭圆眼",
+    "en": "Oval Eyes",
+    "ja": "楕円目",
+    "ko": "타원형 눈",
+    "zh-TW": "橢圓眼"
+  },
+  "part.eyes.sleepy": {
+    "zh-CN": "睡眼",
+    "en": "Sleepy Eyes",
+    "ja": "とろとろ目",
+    "ko": "졸린 눈",
+    "zh-TW": "睡眼"
+  },
+  "part.eyes.cat": {
+    "zh-CN": "猫猫眼",
+    "en": "Cat Eyes",
+    "ja": "ねこ目",
+    "ko": "고양이 눈",
+    "zh-TW": "貓貓眼"
+  },
+  "part.eyes.star": {
+    "zh-CN": "星星眼",
+    "en": "Star Eyes",
+    "ja": "ほし目",
+    "ko": "별 모양 눈",
+    "zh-TW": "星星眼"
+  },
+  "part.eyes.sparkle": {
+    "zh-CN": "亮晶晶眼",
+    "en": "Sparkle Eyes",
+    "ja": "きらきら目",
+    "ko": "반짝반짝 눈",
+    "zh-TW": "亮晶晶眼"
+  },
+  "part.brows.soft": {
+    "zh-CN": "温柔眉",
+    "en": "Soft Brows",
+    "ja": "やさしいまゆ",
+    "ko": "부드러운 눈썹",
+    "zh-TW": "溫柔眉"
+  },
+  "part.brows.worried": {
+    "zh-CN": "苦恼眉",
+    "en": "Worried Brows",
+    "ja": "困りまゆ",
+    "ko": "고민스러운 눈썹",
+    "zh-TW": "苦惱眉"
+  },
+  "part.brows.angry": {
+    "zh-CN": "生气眉",
+    "en": "Angry Brows",
+    "ja": "怒りまゆ",
+    "ko": "화난 눈썹",
+    "zh-TW": "生氣眉"
+  },
+  "part.brows.thick": {
+    "zh-CN": "粗粗眉",
+    "en": "Thick Brows",
+    "ja": "太まゆ",
+    "ko": "굵직한 눈썹",
+    "zh-TW": "粗粗眉"
+  },
+  "part.mouth.smile": {
+    "zh-CN": "微笑",
+    "en": "Smile",
+    "ja": "にっこり",
+    "ko": "미소",
+    "zh-TW": "微笑"
+  },
+  "part.mouth.open-laugh": {
+    "zh-CN": "哈哈嘴",
+    "en": "Open Laugh",
+    "ja": "あはは口",
+    "ko": "활짝 웃는 입",
+    "zh-TW": "哈哈嘴"
+  },
+  "part.mouth.cat": {
+    "zh-CN": "猫猫嘴",
+    "en": "Cat Mouth",
+    "ja": "ねこ口",
+    "ko": "고양이 입",
+    "zh-TW": "貓貓嘴"
+  },
+  "part.mouth.flat": {
+    "zh-CN": "抿抿嘴",
+    "en": "Flat Mouth",
+    "ja": "まっすぐ口",
+    "ko": "일자 입",
+    "zh-TW": "抿抿嘴"
+  },
+  "part.mouth.grin": {
+    "zh-CN": "咧嘴笑",
+    "en": "Grin",
+    "ja": "にやり",
+    "ko": "싱글벙글 입",
+    "zh-TW": "咧嘴笑"
+  },
+  "part.mouth.tongue": {
+    "zh-CN": "吐舌头",
+    "en": "Tongue Out",
+    "ja": "ぺろっと舌",
+    "ko": "혀 내민 입",
+    "zh-TW": "吐舌頭"
+  },
+  "part.blush.round": {
+    "zh-CN": "圆圆腮红",
+    "en": "Round Blush",
+    "ja": "まるまるチーク",
+    "ko": "동그란 볼터치",
+    "zh-TW": "圓圓腮紅"
+  },
+  "part.blush.lines": {
+    "zh-CN": "线条腮红",
+    "en": "Line Blush",
+    "ja": "ラインチーク",
+    "ko": "빗금 볼터치",
+    "zh-TW": "線條腮紅"
+  },
+  "part.blush.hearts": {
+    "zh-CN": "爱心腮红",
+    "en": "Heart Blush",
+    "ja": "ハートチーク",
+    "ko": "하트 볼터치",
+    "zh-TW": "愛心腮紅"
+  },
+  "part.hair-back.bob-back": {
+    "zh-CN": "波波头内层",
+    "en": "Bob Underlayer",
+    "ja": "ボブ・インナー",
+    "ko": "단발 이너머리",
+    "zh-TW": "波波頭內層"
+  },
+  "part.hair-back.short-back": {
+    "zh-CN": "短发内层",
+    "en": "Short Underlayer",
+    "ja": "ショート・インナー",
+    "ko": "숏컷 이너머리",
+    "zh-TW": "短髮內層"
+  },
+  "part.hair-back.long": {
+    "zh-CN": "长直发内层",
+    "en": "Long Underlayer",
+    "ja": "ロングストレート・インナー",
+    "ko": "긴 생머리 이너머리",
+    "zh-TW": "長直髮內層"
+  },
+  "part.hair-back.twintails": {
+    "zh-CN": "双马尾",
+    "en": "Twintails",
+    "ja": "ツインテール",
+    "ko": "트윈테일",
+    "zh-TW": "雙馬尾"
+  },
+  "part.hair-back.ponytail": {
+    "zh-CN": "马尾辫",
+    "en": "Ponytail",
+    "ja": "ポニーテール",
+    "ko": "포니테일",
+    "zh-TW": "馬尾辮"
+  },
+  "part.hair-back.fluffy": {
+    "zh-CN": "蓬蓬发",
+    "en": "Fluffy Mane",
+    "ja": "ふわふわたてがみ",
+    "ko": "복슬복슬 머리",
+    "zh-TW": "蓬蓬髮"
+  },
+  "part.hair-back.floor-length": {
+    "zh-CN": "及地长发",
+    "en": "Floor Length",
+    "ja": "床まで届くロング",
+    "ko": "바닥까지 닿는 머리",
+    "zh-TW": "及地長髮"
+  },
+  "part.hair-front.bob": {
+    "zh-CN": "波波头",
+    "en": "Bob",
+    "ja": "ボブ",
+    "ko": "단발머리",
+    "zh-TW": "波波頭"
+  },
+  "part.hair-front.straight-bangs": {
+    "zh-CN": "齐刘海",
+    "en": "Straight Bangs",
+    "ja": "ぱっつん前髪",
+    "ko": "일자 앞머리",
+    "zh-TW": "齊瀏海"
+  },
+  "part.hair-front.side-swept": {
+    "zh-CN": "斜刘海",
+    "en": "Side Swept",
+    "ja": "流しバング",
+    "ko": "옆으로 넘긴 앞머리",
+    "zh-TW": "斜瀏海"
+  },
+  "part.hair-front.spiky": {
+    "zh-CN": "刺刺头",
+    "en": "Spiky",
+    "ja": "ツンツンヘア",
+    "ko": "뾰족뾰족 앞머리",
+    "zh-TW": "刺刺頭"
+  },
+  "part.hair-front.short-crop": {
+    "zh-CN": "小小短发",
+    "en": "Short Crop",
+    "ja": "ベリーショート",
+    "ko": "숏컷",
+    "zh-TW": "小小短髮"
+  },
+  "part.hair-front.curly": {
+    "zh-CN": "卷卷刘海",
+    "en": "Curly Bangs",
+    "ja": "くるくる前髪",
+    "ko": "꼬불꼬불 앞머리",
+    "zh-TW": "捲捲瀏海"
+  },
+  "part.hair-front.hime-cut": {
+    "zh-CN": "公主切",
+    "en": "Hime Cut",
+    "ja": "姫カット",
+    "ko": "히메컷",
+    "zh-TW": "公主切"
+  },
+  "part.hair-front.flame-mohawk": {
+    "zh-CN": "火焰莫西干",
+    "en": "Flame Mohawk",
+    "ja": "ファイヤーモヒカン",
+    "ko": "불꽃 모히칸",
+    "zh-TW": "火焰莫西干"
+  },
+  "part.sidelocks.long": {
+    "zh-CN": "长鬓发",
+    "en": "Long Sidelocks",
+    "ja": "ロングもみあげ",
+    "ko": "긴 옆머리",
+    "zh-TW": "長鬢髮"
+  },
+  "part.sidelocks.short": {
+    "zh-CN": "短鬓发",
+    "en": "Short Sidelocks",
+    "ja": "ショートもみあげ",
+    "ko": "짧은 옆머리",
+    "zh-TW": "短鬢髮"
+  },
+  "part.ahoge.curl": {
+    "zh-CN": "呆毛",
+    "en": "Ahoge Curl",
+    "ja": "くるっとアホ毛",
+    "ko": "꼬부라 아호게",
+    "zh-TW": "呆毛"
+  },
+  "part.ahoge.heart": {
+    "zh-CN": "爱心呆毛",
+    "en": "Heart Ahoge",
+    "ja": "ハートアホ毛",
+    "ko": "하트 아호게",
+    "zh-TW": "愛心呆毛"
+  },
+  "part.ahoge.lightning": {
+    "zh-CN": "闪电呆毛",
+    "en": "Lightning Ahoge",
+    "ja": "イナズマアホ毛",
+    "ko": "번개 아호게",
+    "zh-TW": "閃電呆毛"
+  },
+  "part.ears.cat": {
+    "zh-CN": "猫耳",
+    "en": "Cat Ears",
+    "ja": "ねこみみ",
+    "ko": "고양이 귀",
+    "zh-TW": "貓耳"
+  },
+  "part.ears.bear": {
+    "zh-CN": "熊耳",
+    "en": "Bear Ears",
+    "ja": "くまみみ",
+    "ko": "곰 귀",
+    "zh-TW": "熊耳"
+  },
+  "part.ears.fox": {
+    "zh-CN": "狐耳",
+    "en": "Fox Ears",
+    "ja": "きつねみみ",
+    "ko": "여우 귀",
+    "zh-TW": "狐耳"
+  },
+  "part.ears.bunny": {
+    "zh-CN": "兔耳",
+    "en": "Bunny Ears",
+    "ja": "うさみみ",
+    "ko": "토끼 귀",
+    "zh-TW": "兔耳"
+  },
+  "part.ears.elf": {
+    "zh-CN": "精灵耳",
+    "en": "Elf Ears",
+    "ja": "エルフみみ",
+    "ko": "엘프 귀",
+    "zh-TW": "精靈耳"
+  },
+  "part.ears.dragon-horn": {
+    "zh-CN": "龙角",
+    "en": "Dragon Horns",
+    "ja": "りゅうのツノ",
+    "ko": "용 뿔",
+    "zh-TW": "龍角"
+  },
+  "part.hat.beanie": {
+    "zh-CN": "毛线帽",
+    "en": "Beanie",
+    "ja": "ニットキャップ",
+    "ko": "비니",
+    "zh-TW": "毛線帽"
+  },
+  "part.hat.bucket": {
+    "zh-CN": "渔夫帽",
+    "en": "Bucket Hat",
+    "ja": "バケットハット",
+    "ko": "버킷햇",
+    "zh-TW": "漁夫帽"
+  },
+  "part.hat.beret": {
+    "zh-CN": "贝雷帽",
+    "en": "Beret",
+    "ja": "ベレー帽",
+    "ko": "베레모",
+    "zh-TW": "貝雷帽"
+  },
+  "part.hat.straw": {
+    "zh-CN": "草帽",
+    "en": "Straw Hat",
+    "ja": "麦わら帽子",
+    "ko": "밀짚모자",
+    "zh-TW": "草帽"
+  },
+  "part.hat.witch": {
+    "zh-CN": "魔女帽",
+    "en": "Witch Hat",
+    "ja": "魔女のぼうし",
+    "ko": "마녀 모자",
+    "zh-TW": "魔女帽"
+  },
+  "part.hat.headphones": {
+    "zh-CN": "耳机",
+    "en": "Headphones",
+    "ja": "ヘッドホン",
+    "ko": "헤드폰",
+    "zh-TW": "耳機"
+  },
+  "part.hat.crown": {
+    "zh-CN": "王冠",
+    "en": "Crown",
+    "ja": "王冠",
+    "ko": "왕관",
+    "zh-TW": "王冠"
+  },
+  "part.glasses.round": {
+    "zh-CN": "圆框眼镜",
+    "en": "Round Glasses",
+    "ja": "まるメガネ",
+    "ko": "둥근 안경",
+    "zh-TW": "圓框眼鏡"
+  },
+  "part.glasses.half-moon": {
+    "zh-CN": "老花镜",
+    "en": "Half-Moon Glasses",
+    "ja": "はんつきメガネ",
+    "ko": "반달 안경",
+    "zh-TW": "老花眼鏡"
+  },
+  "part.glasses.sunglasses": {
+    "zh-CN": "墨镜",
+    "en": "Sunglasses",
+    "ja": "サングラス",
+    "ko": "선글라스",
+    "zh-TW": "太陽眼鏡"
+  },
+  "part.glasses.star": {
+    "zh-CN": "星星眼镜",
+    "en": "Star Glasses",
+    "ja": "ほしメガネ",
+    "ko": "별 모양 안경",
+    "zh-TW": "星星眼鏡"
+  },
+  "part.hair-accessory.clip": {
+    "zh-CN": "小发夹",
+    "en": "Hair Clip",
+    "ja": "ヘアピン",
+    "ko": "머리 핀",
+    "zh-TW": "小髮夾"
+  },
+  "part.hair-accessory.flower": {
+    "zh-CN": "小花饰",
+    "en": "Flower Pin",
+    "ja": "フラワーピン",
+    "ko": "꽃 핀",
+    "zh-TW": "小花飾"
+  },
+  "part.hair-accessory.ribbon": {
+    "zh-CN": "蝴蝶结",
+    "en": "Ribbon Bow",
+    "ja": "リボン",
+    "ko": "나비 리본",
+    "zh-TW": "蝴蝶結"
+  },
+  "part.hair-accessory.orb-pair": {
+    "zh-CN": "星辉宝珠",
+    "en": "Orb Pair",
+    "ja": "ほしのオーブペア",
+    "ko": "별빛 보주",
+    "zh-TW": "星輝寶珠"
+  },
+  "part.tops.tshirt": {
+    "zh-CN": "T恤",
+    "en": "T-Shirt",
+    "ja": "Tシャツ",
+    "ko": "티셔츠",
+    "zh-TW": "T恤"
+  },
+  "part.tops.hoodie": {
+    "zh-CN": "连帽衫",
+    "en": "Hoodie",
+    "ja": "パーカー",
+    "ko": "후드",
+    "zh-TW": "連帽T恤"
+  },
+  "part.tops.sweater": {
+    "zh-CN": "毛衣",
+    "en": "Sweater",
+    "ja": "セーター",
+    "ko": "스웨터",
+    "zh-TW": "毛衣"
+  },
+  "part.tops.sailor": {
+    "zh-CN": "水手服",
+    "en": "Sailor Top",
+    "ja": "セーラー服",
+    "ko": "세일러복",
+    "zh-TW": "水手服"
+  },
+  "part.tops.suit": {
+    "zh-CN": "小西装",
+    "en": "Suit",
+    "ja": "ミニスーツ",
+    "ko": "수트",
+    "zh-TW": "小西裝"
+  },
+  "part.tops.kimono-style": {
+    "zh-CN": "和风浴衣",
+    "en": "Kimono Style",
+    "ja": "和風ゆかた",
+    "ko": "유카타풍 옷",
+    "zh-TW": "和風浴衣"
+  },
+  "part.tops.capelet": {
+    "zh-CN": "小披肩",
+    "en": "Capelet",
+    "ja": "ミニケープ",
+    "ko": "케플릿",
+    "zh-TW": "小披肩"
+  },
+  "part.sleeves.short": {
+    "zh-CN": "短袖",
+    "en": "Short Sleeves",
+    "ja": "半そで",
+    "ko": "반팔",
+    "zh-TW": "短袖"
+  },
+  "part.sleeves.long": {
+    "zh-CN": "长袖",
+    "en": "Long Sleeves",
+    "ja": "長そで",
+    "ko": "긴팔",
+    "zh-TW": "長袖"
+  },
+  "part.sleeves.puff": {
+    "zh-CN": "泡泡袖",
+    "en": "Puff Sleeves",
+    "ja": "パフスリーブ",
+    "ko": "퍼프 소매",
+    "zh-TW": "泡泡袖"
+  },
+  "part.bottoms.shorts": {
+    "zh-CN": "短裤",
+    "en": "Shorts",
+    "ja": "ショートパンツ",
+    "ko": "반바지",
+    "zh-TW": "短褲"
+  },
+  "part.bottoms.skirt": {
+    "zh-CN": "A字裙",
+    "en": "Skirt",
+    "ja": "Aラインスカート",
+    "ko": "A라인 스커트",
+    "zh-TW": "A字裙"
+  },
+  "part.bottoms.pants": {
+    "zh-CN": "长裤",
+    "en": "Pants",
+    "ja": "ズボン",
+    "ko": "긴 바지",
+    "zh-TW": "長褲"
+  },
+  "part.bottoms.pleated": {
+    "zh-CN": "百褶裙",
+    "en": "Pleated Skirt",
+    "ja": "プリーツスカート",
+    "ko": "플리츠 스커트",
+    "zh-TW": "百褶裙"
+  },
+  "part.bottoms.overalls": {
+    "zh-CN": "背带裤",
+    "en": "Overalls",
+    "ja": "オーバーオール",
+    "ko": "멜빵바지",
+    "zh-TW": "吊帶褲"
+  },
+  "part.shoes.sneakers": {
+    "zh-CN": "运动鞋",
+    "en": "Sneakers",
+    "ja": "スニーカー",
+    "ko": "운동화",
+    "zh-TW": "運動鞋"
+  },
+  "part.shoes.sandals": {
+    "zh-CN": "凉鞋",
+    "en": "Sandals",
+    "ja": "サンダル",
+    "ko": "샌들",
+    "zh-TW": "涼鞋"
+  },
+  "part.shoes.mary-janes": {
+    "zh-CN": "玛丽珍鞋",
+    "en": "Mary Janes",
+    "ja": "メリージェーン",
+    "ko": "메리제인",
+    "zh-TW": "瑪麗珍鞋"
+  },
+  "part.shoes.boots": {
+    "zh-CN": "小靴子",
+    "en": "Boots",
+    "ja": "ショートブーツ",
+    "ko": "부츠",
+    "zh-TW": "小靴子"
+  },
+  "part.shoes.roller-skates": {
+    "zh-CN": "轮滑鞋",
+    "en": "Roller Skates",
+    "ja": "ローラースケート",
+    "ko": "롤러스케이트",
+    "zh-TW": "直排輪鞋"
+  },
+  "part.tail.cat": {
+    "zh-CN": "猫尾巴",
+    "en": "Cat Tail",
+    "ja": "ねこのしっぽ",
+    "ko": "고양이 꼬리",
+    "zh-TW": "貓尾巴"
+  },
+  "part.tail.fox": {
+    "zh-CN": "狐尾巴",
+    "en": "Fox Tail",
+    "ja": "きつねのしっぽ",
+    "ko": "여우 꼬리",
+    "zh-TW": "狐狸尾巴"
+  },
+  "part.tail.pony": {
+    "zh-CN": "小马尾巴",
+    "en": "Pony Tail",
+    "ja": "ポニーのしっぽ",
+    "ko": "포니 꼬리",
+    "zh-TW": "小馬尾巴"
+  },
+  "part.tail.devil": {
+    "zh-CN": "恶魔尾巴",
+    "en": "Devil Tail",
+    "ja": "あくまのしっぽ",
+    "ko": "악마 꼬리",
+    "zh-TW": "惡魔尾巴"
+  },
+  "part.tail.fish": {
+    "zh-CN": "鱼尾巴",
+    "en": "Fish Tail",
+    "ja": "さかなのしっぽ",
+    "ko": "물고기 꼬리",
+    "zh-TW": "魚尾巴"
+  },
+  "part.tail.shooting-star": {
+    "zh-CN": "流星尾巴",
+    "en": "Shooting Star",
+    "ja": "ながれぼしのしっぽ",
+    "ko": "유성 꼬리",
+    "zh-TW": "流星尾巴"
+  },
+  "part.wings.angel": {
+    "zh-CN": "天使翅膀",
+    "en": "Angel Wings",
+    "ja": "てんしのつばさ",
+    "ko": "천사 날개",
+    "zh-TW": "天使翅膀"
+  },
+  "part.wings.devil": {
+    "zh-CN": "恶魔翅膀",
+    "en": "Devil Wings",
+    "ja": "あくまのつばさ",
+    "ko": "악마 날개",
+    "zh-TW": "惡魔翅膀"
+  },
+  "part.wings.fairy": {
+    "zh-CN": "妖精翅膀",
+    "en": "Fairy Wings",
+    "ja": "ようせいのつばさ",
+    "ko": "요정 날개",
+    "zh-TW": "妖精翅膀"
+  },
+  "part.halo.ring": {
+    "zh-CN": "光环",
+    "en": "Halo Ring",
+    "ja": "天使の輪",
+    "ko": "후광",
+    "zh-TW": "光環"
+  },
+  "part.halo.heart-halo": {
+    "zh-CN": "爱心光环",
+    "en": "Heart Halo",
+    "ja": "ハートの輪",
+    "ko": "하트 후광",
+    "zh-TW": "愛心光環"
+  },
+  "expr.happy": {
+    "zh-CN": "开心",
+    "en": "Happy",
+    "ja": "うれしい",
+    "ko": "행복",
+    "zh-TW": "開心"
+  },
+  "expr.smile": {
+    "zh-CN": "微笑",
+    "en": "Smile",
+    "ja": "にっこり",
+    "ko": "미소",
+    "zh-TW": "微笑"
+  },
+  "expr.wink": {
+    "zh-CN": "眨眼",
+    "en": "Wink",
+    "ja": "ウインク",
+    "ko": "윙크",
+    "zh-TW": "眨眼"
+  },
+  "expr.shy": {
+    "zh-CN": "害羞",
+    "en": "Shy",
+    "ja": "てれる",
+    "ko": "부끄러움",
+    "zh-TW": "害羞"
+  },
+  "expr.angry": {
+    "zh-CN": "生气",
+    "en": "Angry",
+    "ja": "おこる",
+    "ko": "화남",
+    "zh-TW": "生氣"
+  },
+  "expr.sad": {
+    "zh-CN": "难过",
+    "en": "Sad",
+    "ja": "かなしい",
+    "ko": "슬픔",
+    "zh-TW": "難過"
+  },
+  "expr.surprise": {
+    "zh-CN": "惊讶",
+    "en": "Surprise",
+    "ja": "びっくり",
+    "ko": "놀람",
+    "zh-TW": "驚訝"
+  },
+  "expr.confused": {
+    "zh-CN": "困惑",
+    "en": "Confused",
+    "ja": "きょとん",
+    "ko": "당황",
+    "zh-TW": "困惑"
+  },
+  "expr.proud": {
+    "zh-CN": "骄傲",
+    "en": "Proud",
+    "ja": "どやぁ",
+    "ko": "뿌듯",
+    "zh-TW": "驕傲"
+  },
+  "expr.sleepy": {
+    "zh-CN": "打瞌睡",
+    "en": "Sleepy",
+    "ja": "ねむい",
+    "ko": "졸림",
+    "zh-TW": "打瞌睡"
+  },
+  "expr.dizzy": {
+    "zh-CN": "晕晕",
+    "en": "Dizzy",
+    "ja": "ふらふら",
+    "ko": "어지러움",
+    "zh-TW": "暈暈"
+  },
+  "expr.starstruck": {
+    "zh-CN": "崇拜",
+    "en": "Starstruck",
+    "ja": "目がハート",
+    "ko": "감격",
+    "zh-TW": "崇拜"
+  },
+  "emote.heart": {
+    "zh-CN": "爱心",
+    "en": "Heart",
+    "ja": "ハート",
+    "ko": "하트",
+    "zh-TW": "愛心"
+  },
+  "emote.sparkle": {
+    "zh-CN": "闪闪",
+    "en": "Sparkle",
+    "ja": "キラキラ",
+    "ko": "반짝반짝",
+    "zh-TW": "閃閃"
+  },
+  "emote.zzz": {
+    "zh-CN": "呼噜",
+    "en": "Zzz",
+    "ja": "Zzz",
+    "ko": "쿨쿨",
+    "zh-TW": "呼嚕"
+  },
+  "emote.anger": {
+    "zh-CN": "怒气",
+    "en": "Anger",
+    "ja": "怒りマーク",
+    "ko": "부글부글",
+    "zh-TW": "怒氣"
+  },
+  "emote.sweat": {
+    "zh-CN": "汗滴",
+    "en": "Sweat",
+    "ja": "汗マーク",
+    "ko": "식은땀",
+    "zh-TW": "汗滴"
+  },
+  "emote.music": {
+    "zh-CN": "音符",
+    "en": "Music",
+    "ja": "音符",
+    "ko": "음표",
+    "zh-TW": "音符"
+  },
+  "emote.exclamation": {
+    "zh-CN": "叹号",
+    "en": "Exclamation",
+    "ja": "びっくりマーク",
+    "ko": "느낌표",
+    "zh-TW": "驚嘆號"
+  },
+  "emote.question": {
+    "zh-CN": "问号",
+    "en": "Question",
+    "ja": "はてなマーク",
+    "ko": "물음표",
+    "zh-TW": "問號"
+  },
+  "emote.star": {
+    "zh-CN": "星星",
+    "en": "Star",
+    "ja": "ほし",
+    "ko": "별",
+    "zh-TW": "星星"
+  },
+  "emote.drop": {
+    "zh-CN": "水滴",
+    "en": "Drop",
+    "ja": "しずく",
+    "ko": "물방울",
+    "zh-TW": "水滴"
+  },
+  "emote.idea": {
+    "zh-CN": "灵感",
+    "en": "Idea",
+    "ja": "ひらめき",
+    "ko": "아이디어",
+    "zh-TW": "靈感"
+  },
+  "prop.desk": {
+    "zh-CN": "小书桌",
+    "en": "Desk",
+    "ja": "ちいさな机",
+    "ko": "작은 책상",
+    "zh-TW": "小書桌"
+  },
+  "prop.laptop": {
+    "zh-CN": "小笔电",
+    "en": "Laptop",
+    "ja": "ちいさなノートPC",
+    "ko": "작은 노트북",
+    "zh-TW": "小筆電"
+  },
+  "prop.sign": {
+    "zh-CN": "小告示牌",
+    "en": "Sign",
+    "ja": "ちいさな看板",
+    "ko": "작은 팻말",
+    "zh-TW": "小告示牌"
+  }
+}

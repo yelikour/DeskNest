@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
+  <path d="M102 150 C98 118 158 118 154 150 Z" fill="{{accent}}" stroke="{{accentDark}}" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M102 142 C111 134 145 134 154 142 L161 188 C162 197 156 202 147 202 L109 202 C100 202 94 197 95 188 Z" fill="{{accent}}" stroke="{{accentDark}}" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <rect x="112" y="168" width="32" height="22" rx="6" fill="{{accent}}" stroke="{{accentDark}}" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M120 148 L118 162" fill="none" stroke="{{accentDark}}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M136 148 L138 162" fill="none" stroke="{{accentDark}}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="118" cy="163" r="1.8" fill="{{accentDark}}"/>
+  <circle cx="138" cy="163" r="1.8" fill="{{accentDark}}"/>
+</svg>

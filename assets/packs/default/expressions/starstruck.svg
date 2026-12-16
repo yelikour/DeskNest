@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
+  <path d="M96 71 Q106 66 116 71" fill="none" stroke="{{hairDark}}" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M140 71 Q150 66 160 71" fill="none" stroke="{{hairDark}}" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M106 85 L108.94 92.95 L117.41 93.29 L110.76 98.55 L113.05 106.71 L106 102 L98.95 106.71 L101.24 98.55 L94.59 93.29 L103.06 92.95 Z" fill="{{eye}}" stroke="{{eyeDark}}" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M150 85 L152.94 92.95 L161.41 93.29 L154.76 98.55 L157.05 106.71 L150 102 L142.95 106.71 L145.24 98.55 L138.59 93.29 L147.06 92.95 Z" fill="{{eye}}" stroke="{{eyeDark}}" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+  <circle cx="103.5" cy="93.5" r="2.2" fill="#ffffff"/>
+  <circle cx="147.5" cy="93.5" r="2.2" fill="#ffffff"/>
+  <path d="M108 116 Q128 111 148 116 Q147 132 128 133 Q109 132 108 116 Z" fill="#a1455c" stroke="#8a3a50" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M110 117.5 Q128 114.5 146 117.5 L144 121.5 Q128 118 112 121.5 Z" fill="#ffffff"/>
+  <path d="M119 125.5 Q128 121.5 137 125.5 Q135 133 128 133 Q121 133 119 125.5 Z" fill="#ff8fa3"/>
+</svg>

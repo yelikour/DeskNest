@@ -1,0 +1,15 @@
+{
+  "setting.appearance": { "en": "Appearance", "zh-CN": "外观" },
+  "setting.unlimited": { "en": "Unlimited", "zh-CN": "不限制" },
+  "setting.packs": { "en": "Loaded art packs", "zh-CN": "已加载的素材包" },
+
+  "dressup.custom.title": { "en": "Custom pieces", "zh-CN": "自定义部件" },
+  "dressup.custom.hint": { "en": "Pick a PNG of your own. A 256×256 image is placed on the character canvas exactly as drawn (origin at the bottom centre); any other size is scaled down to fit and stands at the feet.", "zh-CN": "选一张你自己的 PNG。256×256 的图会原样放进角色画布（原点在底部中央）；其他尺寸会等比缩小、站在脚边。" },
+  "dressup.custom.upload": { "en": "Upload PNG…", "zh-CN": "上传 PNG…" },
+  "dressup.custom.none": { "en": "Nothing here yet.", "zh-CN": "这里还什么都没有。" },
+  "dressup.custom.badFile": { "en": "That PNG could not be read.", "zh-CN": "这个 PNG 读不了。" },
+  "dressup.custom.tooBig": { "en": "That image is too large; keep it under 2048×2048.", "zh-CN": "图片太大了，请不超过 2048×2048。" },
+  "dressup.custom.saveFailed": { "en": "The file could not be saved to the custom-pieces folder.", "zh-CN": "文件没法保存到自定义部件文件夹。" },
+  "dressup.custom.added": { "en": "Custom piece added and put on.", "zh-CN": "已添加自定义部件并穿上。" },
+  "dressup.custom.remove": { "en": "Delete", "zh-CN": "删除" }
+}

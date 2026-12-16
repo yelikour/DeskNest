@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
+  <rect x="110" y="148" width="36" height="38" rx="5" fill="{{accent}}" stroke="{{accentDark}}" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+  <rect x="111" y="140" width="7" height="12" rx="2" fill="{{accent}}" stroke="{{accentDark}}" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
+  <rect x="138" y="140" width="7" height="12" rx="2" fill="{{accent}}" stroke="{{accentDark}}" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
+  <circle cx="114.5" cy="152" r="2.2" fill="#ffd166"/>
+  <circle cx="141.5" cy="152" r="2.2" fill="#ffd166"/>
+  <path d="M95 182 L161 182 L163 224 L134 224 L130 208 L126 208 L122 224 L93 224 Z" fill="{{accent}}" stroke="{{accentDark}}" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <circle cx="97" cy="193" r="2.6" fill="#ffd166" stroke="{{accentDark}}" stroke-width="1.5"/>
+  <circle cx="159" cy="193" r="2.6" fill="#ffd166" stroke="{{accentDark}}" stroke-width="1.5"/>
+  <path d="M116 190 L114 202" fill="none" stroke="{{accentDark}}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity="0.6"/>
+  <path d="M140 190 L142 202" fill="none" stroke="{{accentDark}}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity="0.6"/>
+  <rect x="112" y="196" width="18" height="12" rx="4" fill="none" stroke="{{accentDark}}" stroke-width="2" stroke-linejoin="round" opacity="0.8"/>
+  <path d="M104 218 L122 218" fill="none" stroke="{{accentDark}}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity="0.6"/>
+  <path d="M134 218 L152 218" fill="none" stroke="{{accentDark}}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity="0.6"/>
+</svg>

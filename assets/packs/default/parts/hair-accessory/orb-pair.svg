@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
+  <circle cx="159" cy="52" r="7.5" fill="{{accent}}" stroke="{{accentDark}}" stroke-width="2"/>
+  <circle cx="156.5" cy="49.5" r="2.2" fill="#ffffff"/>
+  <circle cx="173" cy="66" r="6" fill="{{accent}}" stroke="{{accentDark}}" stroke-width="2"/>
+  <circle cx="171" cy="63.8" r="1.8" fill="#ffffff"/>
+  <path d="M166 40 Q166.88 43.12 170 44 Q166.88 44.88 166 48 Q165.12 44.88 162 44 Q165.12 43.12 166 40 Z" fill="#ffffff"/>
+  <circle cx="152" cy="70" r="1.6" fill="{{accentDark}}"/>
+</svg>

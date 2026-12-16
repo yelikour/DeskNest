@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
+  <path d="M98 81 Q106 78 113 73" fill="none" stroke="{{hairDark}}" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M143 73 Q150 78 158 81" fill="none" stroke="{{hairDark}}" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="109" cy="100" rx="5.5" ry="6.5" fill="{{eye}}"/>
+  <ellipse cx="147" cy="100" rx="5.5" ry="6.5" fill="{{eye}}"/>
+  <path d="M98 91 Q108 87 118 92" fill="none" stroke="{{eye}}" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M138 92 Q148 87 158 92" fill="none" stroke="{{eye}}" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M120 123 Q124 120 128 123 Q132 126 136 123" fill="none" stroke="#8f4e58" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

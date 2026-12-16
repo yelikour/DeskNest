@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+  <!-- DeskNest app icon: a little round buddy peeking out of a nest. Original artwork, CC0. -->
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#8f7cf0"/>
+      <stop offset="1" stop-color="#5f5bd6"/>
+    </linearGradient>
+  </defs>
+  <rect width="128" height="128" rx="30" fill="url(#bg)"/>
+  <circle cx="40" cy="30" r="2.4" fill="#fff" opacity="0.9"/>
+  <circle cx="94" cy="22" r="1.8" fill="#fff" opacity="0.7"/>
+  <circle cx="106" cy="46" r="2" fill="#fff" opacity="0.8"/>
+  <path d="M76 14 l2.4 6 6 2.4 -6 2.4 -2.4 6 -2.4 -6 -6 -2.4 6 -2.4z" fill="#ffe27a"/>
+  <!-- body -->
+  <ellipse cx="64" cy="84" rx="30" ry="27" fill="#ffe9dc"/>
+  <ellipse cx="34" cy="90" rx="8" ry="11" fill="#ffe9dc"/>
+  <ellipse cx="94" cy="90" rx="8" ry="11" fill="#ffe9dc"/>
+  <!-- hair cap -->
+  <path d="M32 74 C30 44 46 30 64 30 C82 30 98 44 96 74 C90 62 86 58 80 56 C82 64 80 68 78 70 C72 58 64 54 56 54 C56 60 54 66 50 70 C46 64 40 64 32 74z" fill="#6a5acd"/>
+  <path d="M64 28 c-4 -8 2 -12 6 -14 c-1 6 4 8 2 14z" fill="#6a5acd"/>
+  <!-- face -->
+  <ellipse cx="52" cy="80" rx="5" ry="6.5" fill="#3a2f5c"/>
+  <ellipse cx="76" cy="80" rx="5" ry="6.5" fill="#3a2f5c"/>
+  <circle cx="53.6" cy="77.6" r="1.8" fill="#fff"/>
+  <circle cx="77.6" cy="77.6" r="1.8" fill="#fff"/>
+  <ellipse cx="43" cy="90" rx="5" ry="2.6" fill="#ff9fb0" opacity="0.75"/>
+  <ellipse cx="85" cy="90" rx="5" ry="2.6" fill="#ff9fb0" opacity="0.75"/>
+  <path d="M58 90 q6 6 12 0" fill="none" stroke="#3a2f5c" stroke-width="2.6" stroke-linecap="round"/>
+  <!-- nest -->
+  <path d="M22 98 C26 122 102 122 106 98 C96 106 32 106 22 98z" fill="#c98a4b"/>
+  <path d="M24 102 C40 112 88 112 104 102" fill="none" stroke="#a86a30" stroke-width="3" stroke-linecap="round"/>
+  <path d="M30 108 C46 116 82 116 98 108" fill="none" stroke="#a86a30" stroke-width="3" stroke-linecap="round"/>
+</svg>

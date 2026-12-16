@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
+  <path d="M96 96 Q106 103 116 96" fill="none" stroke="{{tintDark}}" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M140 96 Q150 103 160 96" fill="none" stroke="{{tintDark}}" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M97 89 Q106 86 115 89" fill="none" stroke="{{tintDark}}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" opacity="0.5"/>
+  <path d="M141 89 Q150 86 159 89" fill="none" stroke="{{tintDark}}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" opacity="0.5"/>
+  <path d="M96 96 L92 93" fill="none" stroke="{{tintDark}}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M116 96 L120 93" fill="none" stroke="{{tintDark}}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M140 96 L136 93" fill="none" stroke="{{tintDark}}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M160 96 L164 93" fill="none" stroke="{{tintDark}}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

@@ -1,0 +1,4 @@
+[gd_resource type="SystemFont" format=3]
+
+[resource]
+font_names = PackedStringArray("Microsoft YaHei UI", "Microsoft YaHei", "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Source Han Sans SC", "Noto Sans SC", "Malgun Gothic", "Apple SD Gothic Neo", "Yu Gothic UI", "Meiryo", "Segoe UI", "Noto Sans", "sans-serif")

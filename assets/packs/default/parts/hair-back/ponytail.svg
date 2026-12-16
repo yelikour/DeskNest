@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
+  <path d="M150 44 C172 32 192 40 197 62 C202 84 197 110 184 128 C186 108 184 90 176 76 C168 62 158 52 146 52 Z" fill="{{hair}}" stroke="{{hairDark}}" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M76 88 C74 46 98 32 128 32 C158 32 182 46 180 88 L181 104 C182 118 173 124 161 122 L95 122 C83 124 74 118 75 104 Z" fill="{{hair}}" stroke="{{hairDark}}" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<g transform="rotate(-25 150 50)">  <ellipse cx="150" cy="50" rx="6" ry="4.5" fill="{{accent}}" stroke="{{accentDark}}" stroke-width="2" stroke-linejoin="round"/></g>
+</svg>

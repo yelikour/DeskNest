@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
+  <path d="M74 92 C72 44 98 30 128 30 C158 30 184 44 182 92 L188 148 C190 160 182 168 171 167 L85 167 C74 168 66 160 68 148 Z" fill="{{hair}}" stroke="{{hairDark}}" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M80 98 C78 118 79 140 84 158" fill="none" stroke="{{hairDark}}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity="0.5"/>
+  <path d="M176 98 C178 118 177 140 172 158" fill="none" stroke="{{hairDark}}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity="0.5"/>
+</svg>

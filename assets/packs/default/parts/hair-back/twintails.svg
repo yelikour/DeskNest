@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
+  <path d="M82 66 C64 62 52 76 54 96 C56 114 66 126 78 124 C71 110 71 90 82 76 Z" fill="{{hair}}" stroke="{{hairDark}}" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<g transform="translate(256,0) scale(-1,1)">  <path d="M82 66 C64 62 52 76 54 96 C56 114 66 126 78 124 C71 110 71 90 82 76 Z" fill="{{hair}}" stroke="{{hairDark}}" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/></g>
+  <path d="M76 88 C74 46 98 32 128 32 C158 32 182 46 180 88 L181 104 C182 118 173 124 161 122 L95 122 C83 124 74 118 75 104 Z" fill="{{hair}}" stroke="{{hairDark}}" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<g transform="rotate(-30 81 68)">  <ellipse cx="81" cy="68" rx="6" ry="4.5" fill="{{accent}}" stroke="{{accentDark}}" stroke-width="2" stroke-linejoin="round"/></g>
+<g transform="rotate(30 175 68)">  <ellipse cx="175" cy="68" rx="6" ry="4.5" fill="{{accent}}" stroke="{{accentDark}}" stroke-width="2" stroke-linejoin="round"/></g>
+</svg>

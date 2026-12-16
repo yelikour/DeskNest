@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
+<g transform="rotate(8 128 40)">
+    <path d="M84 50 C78 30 102 16 130 18 C158 20 176 34 172 48 C160 42 148 44 142 48 C130 44 112 44 102 50 C94 53 88 53 84 50 Z" fill="{{accent}}" stroke="{{accentDark}}" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+    <circle cx="138" cy="15" r="4" fill="{{accent}}" stroke="{{accentDark}}" stroke-width="2"/>
+</g>
+</svg>

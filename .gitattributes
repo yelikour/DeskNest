@@ -1,0 +1,20 @@
+# Line endings: text files are normalised in the repository and checked out natively on Windows.
+* text=auto
+
+# Must keep their exact bytes regardless of platform.
+*.sh       text eol=lf
+*.py       text eol=lf
+*.sln      text eol=crlf
+*.gd       text eol=lf
+*.tres     text eol=lf
+*.tscn     text eol=lf
+*.godot    text eol=lf
+*.cfg      text eol=lf
+
+# Binary
+*.png      binary
+*.jpg      binary
+*.ico      binary
+*.zip      binary
+*.exe      binary
+*.dll      binary

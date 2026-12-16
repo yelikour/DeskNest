@@ -1,0 +1,171 @@
+[
+  {
+    "id": "window_rain",
+    "weight": 10,
+    "cooldownSec": 5400,
+    "options": [
+      { "exp": 10, "friendship": 3, "traits": { "curiosity": 2 } },
+      { "exp": 8, "friendship": 2, "traits": { "shyness": 2 } },
+      { "exp": 12, "traits": { "energy": 3, "curiosity": 2 } }
+    ]
+  },
+  {
+    "id": "snack_time",
+    "weight": 10,
+    "cooldownSec": 5400,
+    "time": "14:00-17:00",
+    "options": [
+      { "exp": 10, "friendship": 4, "treats": 1 },
+      { "exp": 10, "traits": { "energy": 1 } },
+      { "exp": 6, "coins": 5 }
+    ]
+  },
+  {
+    "id": "midnight_quest",
+    "weight": 6,
+    "cooldownSec": 7200,
+    "time": "00:00-04:00",
+    "options": [
+      { "exp": 15, "friendship": 3 },
+      { "exp": 12, "treats": 1, "traits": { "energy": 2 } },
+      { "exp": 8, "coins": 3 }
+    ]
+  },
+  {
+    "id": "lost_socks",
+    "weight": 8,
+    "cooldownSec": 7200,
+    "options": [
+      { "coins": 5, "coinMax": 20, "traits": { "curiosity": 3 } },
+      { "exp": 6 },
+      { "exp": 10, "traits": { "mischief": 3 } }
+    ]
+  },
+  {
+    "id": "keyboard_goblin",
+    "weight": 8,
+    "cooldownSec": 7200,
+    "options": [
+      { "coins": 0, "coinMax": 15, "exp": 10, "traits": { "mischief": 3 } },
+      { "exp": 8, "friendship": 2 },
+      { "exp": 8, "coins": 4 }
+    ]
+  },
+  {
+    "id": "cloud_shapes",
+    "weight": 9,
+    "cooldownSec": 5400,
+    "options": [
+      { "exp": 10, "traits": { "curiosity": 3 } },
+      { "exp": 10, "traits": { "affection": 3 } },
+      { "exp": 8, "treats": 1, "traits": { "energy": 2 } }
+    ]
+  },
+  {
+    "id": "new_song",
+    "weight": 8,
+    "cooldownSec": 5400,
+    "minFriendship": 30,
+    "options": [
+      { "exp": 14, "friendship": 3, "traits": { "energy": 3 } },
+      { "exp": 12, "traits": { "curiosity": 2 } },
+      { "exp": 6, "traits": { "shyness": 2 } }
+    ]
+  },
+  {
+    "id": "paper_plane",
+    "weight": 8,
+    "cooldownSec": 5400,
+    "minLevel": 3,
+    "options": [
+      { "coins": 8, "coinMax": 24, "exp": 12, "traits": { "energy": 2 } },
+      { "exp": 12, "traits": { "curiosity": 3 } },
+      { "exp": 8, "friendship": 2 }
+    ]
+  },
+  {
+    "id": "plant_thirst",
+    "weight": 8,
+    "cooldownSec": 7200,
+    "time": "08:00-12:00",
+    "options": [
+      { "exp": 12, "friendship": 3, "treats": 1, "traits": { "affection": 3 } },
+      { "exp": 6, "traits": { "mischief": 2 } },
+      { "exp": 10, "traits": { "energy": 2 } }
+    ]
+  },
+  {
+    "id": "lucky_penny",
+    "weight": 8,
+    "cooldownSec": 7200,
+    "options": [
+      { "coins": 15, "coinMax": 40, "exp": 6 },
+      { "gems": 1, "exp": 6 },
+      { "exp": 10, "traits": { "curiosity": 2 } }
+    ]
+  },
+  {
+    "id": "dream_diary",
+    "weight": 7,
+    "cooldownSec": 7200,
+    "minLevel": 5,
+    "options": [
+      { "exp": 18, "traits": { "curiosity": 3 } },
+      { "exp": 12, "traits": { "energy": 3, "mischief": 2 } },
+      { "exp": 8, "traits": { "shyness": 1 } }
+    ]
+  },
+  {
+    "id": "rainbow_promise",
+    "weight": 9,
+    "cooldownSec": 5400,
+    "time": "16:00-19:30",
+    "options": [
+      { "exp": 12, "friendship": 3, "traits": { "affection": 3 } },
+      { "exp": 10, "friendship": 4 },
+      { "exp": 6 }
+    ]
+  },
+  {
+    "id": "stationery_shop",
+    "weight": 7,
+    "cooldownSec": 10800,
+    "options": [
+      { "exp": 10, "friendship": 3 },
+      { "exp": 12, "coins": 0, "coinMax": 10, "traits": { "curiosity": 2 } },
+      { "exp": 6 }
+    ]
+  },
+  {
+    "id": "bug_visitor",
+    "weight": 8,
+    "cooldownSec": 7200,
+    "options": [
+      { "exp": 10, "friendship": 2, "traits": { "affection": 3 } },
+      { "exp": 8, "traits": { "curiosity": 2 } },
+      { "exp": 6, "traits": { "shyness": 2 } }
+    ]
+  },
+  {
+    "id": "hero_daydream",
+    "weight": 8,
+    "cooldownSec": 7200,
+    "minFriendship": 80,
+    "options": [
+      { "exp": 16, "friendship": 6 },
+      { "exp": 12, "traits": { "energy": 2 } },
+      { "exp": 8, "coins": 5 }
+    ]
+  },
+  {
+    "id": "midnight_star",
+    "weight": 7,
+    "cooldownSec": 7200,
+    "time": "21:00-23:59",
+    "options": [
+      { "exp": 12, "friendship": 2 },
+      { "exp": 10, "gems": 1 },
+      { "exp": 8, "coins": 3 }
+    ]
+  }
+]

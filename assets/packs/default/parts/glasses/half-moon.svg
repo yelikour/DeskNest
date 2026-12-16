@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
+  <path d="M91 97 A15 15 0 0 0 121 97 Z" fill="#ffffff" opacity="0.25"/>
+  <g transform="translate(256,0) scale(-1,1)"><path d="M91 97 A15 15 0 0 0 121 97 Z" fill="#ffffff" opacity="0.25"/></g>
+  <path d="M91 97 A15 15 0 0 0 121 97 Z" fill="none" stroke="{{eyeDark}}" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <g transform="translate(256,0) scale(-1,1)"><path d="M91 97 A15 15 0 0 0 121 97 Z" fill="none" stroke="{{eyeDark}}" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></g>
+  <path d="M91 99 L79 96" fill="none" stroke="{{eyeDark}}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <g transform="translate(256,0) scale(-1,1)"><path d="M91 99 L79 96" fill="none" stroke="{{eyeDark}}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></g>
+  <path d="M121 95 Q128 90 135 95" fill="none" stroke="{{eyeDark}}" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

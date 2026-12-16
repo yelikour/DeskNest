@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
+  <path d="M98 81 Q106 78 113 73" fill="none" stroke="{{hairDark}}" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M143 73 Q150 78 158 81" fill="none" stroke="{{hairDark}}" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="106" cy="99" rx="7" ry="8" fill="{{eye}}" stroke="{{eyeDark}}" stroke-width="1.6" stroke-linejoin="round"/>
+  <ellipse cx="150" cy="99" rx="7" ry="8" fill="{{eye}}" stroke="{{eyeDark}}" stroke-width="1.6" stroke-linejoin="round"/>
+  <circle cx="108.5" cy="95.5" r="2.4" fill="#ffffff"/>
+  <circle cx="152.5" cy="95.5" r="2.4" fill="#ffffff"/>
+  <path d="M98 104 Q106 107 114 104" fill="none" stroke="#7fc8f0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity="0.8"/>
+  <path d="M142 104 Q150 107 158 104" fill="none" stroke="#7fc8f0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity="0.8"/>
+  <path d="M118 127 Q128 120 138 127" fill="none" stroke="#8f4e58" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M94 108 C92 112 92 115 94 116 C96 115 96 112 94 108 Z" fill="#7fc8f0" stroke="#5b9bc9" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+</svg>

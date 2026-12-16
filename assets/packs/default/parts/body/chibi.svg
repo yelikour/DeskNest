@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
+  <rect x="104" y="186" width="21" height="54" rx="10" fill="{{tint}}" stroke="{{tintDark}}" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <rect x="131" y="186" width="21" height="54" rx="10" fill="{{tint}}" stroke="{{tintDark}}" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M104 140 C112 134 144 134 152 140 L159 186 C160 196 155 201 146 201 L110 201 C101 201 96 196 97 186 Z" fill="{{tint}}" stroke="{{tintDark}}" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+</svg>

@@ -1,0 +1,16 @@
+DeskNest default art pack - licence
+
+To the extent possible under law, the DeskNest contributors have waived all
+copyright and related or neighbouring rights to the artwork in this folder
+(every file under parts/, expressions/, emotes/ and props/, plus pack.json and
+names.json). This work is published from the DeskNest project and is dedicated
+to the public domain under CC0 1.0:
+
+    https://creativecommons.org/publicdomain/zero/1.0/
+
+You may copy, modify, distribute and use these images for any purpose,
+including commercially, without asking permission.
+
+The script that generates these files, tools/artgen/generate_default_pack.py,
+is source code and is MIT licensed like the rest of the project (see the
+LICENSE file at the repository root).

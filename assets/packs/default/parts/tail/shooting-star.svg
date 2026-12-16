@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
+  <path d="M148 192 C168 196 182 186 188 168 L181 165 C176 180 164 188 148 186 Z" fill="{{accent}}" stroke="{{accentDark}}" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M192 141 L195.23 149.55 L204.36 149.98 L197.23 155.7 L199.64 164.52 L192 159.5 L184.36 164.52 L186.77 155.7 L179.64 149.98 L188.77 149.55 Z" fill="#ffd166" stroke="#d29a2b" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M172 138 Q172.88 141.12 176 142 Q172.88 142.88 172 146 Q171.12 142.88 168 142 Q171.12 141.12 172 138 Z" fill="#ffd166"/>
+  <path d="M200 175 Q200.66 177.34 203 178 Q200.66 178.66 200 181 Q199.34 178.66 197 178 Q199.34 177.34 200 175 Z" fill="#ffd166"/>
+</svg>

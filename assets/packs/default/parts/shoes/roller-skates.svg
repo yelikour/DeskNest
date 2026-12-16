@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
+  <path d="M100 212 C100 209 104 208 108 208 L119 208 C123 209 124 213 124 217 L124 227 L100 227 Z" fill="{{accent}}" stroke="{{accentDark}}" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M102 217 L122 217" fill="none" stroke="{{accentDark}}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="103" cy="224" r="2" fill="{{accentDark}}"/>
+  <circle cx="107" cy="233" r="5.5" fill="#ffd166" stroke="#c9962e" stroke-width="2"/>
+  <circle cx="107" cy="233" r="1.7" fill="#c9962e"/>
+  <circle cx="119" cy="233" r="5.5" fill="#ffd166" stroke="#c9962e" stroke-width="2"/>
+  <circle cx="119" cy="233" r="1.7" fill="#c9962e"/>
+<g transform="translate(256,0) scale(-1,1)">  <path d="M100 212 C100 209 104 208 108 208 L119 208 C123 209 124 213 124 217 L124 227 L100 227 Z" fill="{{accent}}" stroke="{{accentDark}}" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/></g>
+<g transform="translate(256,0) scale(-1,1)">  <path d="M102 217 L122 217" fill="none" stroke="{{accentDark}}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g>
+<g transform="translate(256,0) scale(-1,1)">  <circle cx="103" cy="224" r="2" fill="{{accentDark}}"/></g>
+<g transform="translate(256,0) scale(-1,1)">  <circle cx="107" cy="233" r="5.5" fill="#ffd166" stroke="#c9962e" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></g>
+<g transform="translate(256,0) scale(-1,1)">  <circle cx="107" cy="233" r="1.7" fill="#c9962e"/></g>
+<g transform="translate(256,0) scale(-1,1)">  <circle cx="119" cy="233" r="5.5" fill="#ffd166" stroke="#c9962e" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></g>
+<g transform="translate(256,0) scale(-1,1)">  <circle cx="119" cy="233" r="1.7" fill="#c9962e"/></g>
+</svg>

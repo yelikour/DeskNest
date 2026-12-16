@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
+  <path d="M148 188 C158 184 168 185 176 190 L190 178 C188 190 188 200 190 212 L176 198 C168 203 158 202 148 192 Z" fill="{{accent}}" stroke="{{accentDark}}" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M180 191 L187 185" fill="none" stroke="{{accentDark}}" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" opacity="0.6"/>
+  <path d="M179 196 L187 203" fill="none" stroke="{{accentDark}}" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" opacity="0.6"/>
+</svg>

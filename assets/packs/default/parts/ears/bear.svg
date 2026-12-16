@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
+  <circle cx="88" cy="40" r="13.5" fill="{{hair}}" stroke="{{hairDark}}" stroke-width="2.4"/>
+  <circle cx="88" cy="41.5" r="6.5" fill="#ffb0c0"/>
+  <circle cx="168" cy="40" r="13.5" fill="{{hair}}" stroke="{{hairDark}}" stroke-width="2.4"/>
+  <circle cx="168" cy="41.5" r="6.5" fill="#ffb0c0"/>
+</svg>

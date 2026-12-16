@@ -1,0 +1,31 @@
+<Project Sdk="Godot.NET.Sdk/4.8.0">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <EnableDynamicLoading>true</EnableDynamicLoading>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <LangVersion>latest</LangVersion>
+    <RootNamespace>DeskNest</RootNamespace>
+    <AssemblyName>DeskNest</AssemblyName>
+    <NoWarn>$(NoWarn);GODOTSHARP003</NoWarn>
+  </PropertyGroup>
+
+  <!-- Sibling projects live inside the repo; keep them out of this project's default globs. -->
+  <ItemGroup>
+    <Compile Remove="core/**;tools/**;tests/**;docs/**;assets/**;data/**;i18n/**" />
+    <None Remove="core/**;tools/**;tests/**;docs/**" />
+    <EmbeddedResource Remove="core/**;tools/**;tests/**;docs/**" />
+    <AdditionalFiles Remove="core/**;tools/**;tests/**;docs/**" />
+  </ItemGroup>
+
+  <!-- System.IO types clash with Godot names (FileAccess, Path, Directory): import it explicitly where needed. -->
+  <ItemGroup>
+    <Using Remove="System.IO" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="core\DeskNest.Core\DeskNest.Core.csproj" />
+  </ItemGroup>
+
+</Project>

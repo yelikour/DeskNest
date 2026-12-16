@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
+<g transform="translate(166,62)">
+  <g transform="rotate(0)">  <ellipse cx="0" cy="-8.5" rx="5" ry="8" fill="{{accent}}" stroke="{{accentDark}}" stroke-width="2" stroke-linejoin="round"/></g>
+  <g transform="rotate(72)">  <ellipse cx="0" cy="-8.5" rx="5" ry="8" fill="{{accent}}" stroke="{{accentDark}}" stroke-width="2" stroke-linejoin="round"/></g>
+  <g transform="rotate(144)">  <ellipse cx="0" cy="-8.5" rx="5" ry="8" fill="{{accent}}" stroke="{{accentDark}}" stroke-width="2" stroke-linejoin="round"/></g>
+  <g transform="rotate(216)">  <ellipse cx="0" cy="-8.5" rx="5" ry="8" fill="{{accent}}" stroke="{{accentDark}}" stroke-width="2" stroke-linejoin="round"/></g>
+  <g transform="rotate(288)">  <ellipse cx="0" cy="-8.5" rx="5" ry="8" fill="{{accent}}" stroke="{{accentDark}}" stroke-width="2" stroke-linejoin="round"/></g>
+    <circle cx="0" cy="0" r="4.5" fill="#ffd166" stroke="#c9962e" stroke-width="1.8"/>
+</g>
+</svg>

@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
+  <path d="M78 58 C80 44 84 32 89 26 C96 32 102 40 106 47 C97 50 87 53 78 58 Z" fill="{{hair}}" stroke="{{hairDark}}" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M84 50 C86 42 88 36 90 32 C94 37 98 43 100 46 C95 47 89 48 84 50 Z" fill="#ffb0c0"/>
+<g transform="translate(256,0) scale(-1,1)">  <path d="M78 58 C80 44 84 32 89 26 C96 32 102 40 106 47 C97 50 87 53 78 58 Z" fill="{{hair}}" stroke="{{hairDark}}" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/></g>
+<g transform="translate(256,0) scale(-1,1)">  <path d="M84 50 C86 42 88 36 90 32 C94 37 98 43 100 46 C95 47 89 48 84 50 Z" fill="#ffb0c0"/></g>
+</svg>

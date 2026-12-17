@@ -3,7 +3,7 @@
 [![License: MIT](https://img.shields.io/badge/Code-MIT-7c6cf0.svg)](LICENSE)
 [![Art: CC0](https://img.shields.io/badge/Art-CC0%201.0-ffc247.svg)](assets/packs/default/LICENSE)
 [![Engine](https://img.shields.io/badge/Godot-4.8%20%2B%20C%23-478cbf.svg)](https://godotengine.org)
-[![Tests](https://img.shields.io/badge/tests-xUnit%20102%20passing-5fc08b.svg)](tests/DeskNest.Tests)
+[![Tests](https://img.shields.io/badge/tests-xUnit%20111%20passing-5fc08b.svg)](tests/DeskNest.Tests)
 
 **[中文](#中文) · [English](#english)**
 
@@ -29,6 +29,7 @@ DeskNest 是一款开源的 Windows 桌面伙伴：几个小小的角色住在�
 - **工作室**：伙伴、换装、扭蛋、合成、衣柜、图鉴、性格、互访、设置，共九个页面。
 - **五种语言**：简体中文、繁體中文、English、日本語、한국어。
 - **不联网**：整个程序没有任何网络代码。
+- **省心**：开机即用的合成背景音乐（不依赖音频文件）、首次启动引导、单实例运行、高 DPI 适配、可选开机自启、日志记录。
 
 ![工作室 · 伙伴](docs/screenshots/studio-buddies.jpg)
 
@@ -51,7 +52,7 @@ DeskNest 是一款开源的 Windows 桌面伙伴：几个小小的角色住在�
 
 ### 下载与运行
 
-在 Releases 页面下载 `DeskNest-<版本>-win-x64.zip`，解压后运行 `DeskNest.exe`。已内嵌 .NET 运行时，无需另装。请保持 `packs` 文件夹和 `DeskNest.exe` 在同一目录。
+在 Releases 页面下载 `DeskNest-<版本>-win-x64.zip`（完整版）或 `DeskNest-Demo-<版本>-win-x64.zip`（Demo 版：最多 4 位伙伴、等级上限 12、扭蛋只出 N / R，存档与完整版通用），解压后运行 `DeskNest.exe`。已内嵌 .NET 运行时，无需另装。请保持 `packs` 文件夹和 `DeskNest.exe` 在同一目录。
 
 ### 自己构建
 
@@ -62,8 +63,10 @@ source tools/dev-env.sh                  # Git Bash：让本会话找得到 Godo
 dotnet build DeskNest.sln -c Debug       # 编译
 dotnet test tests/DeskNest.Tests         # 核心逻辑单元测试
 "$DESKNEST_GODOT" --path .               # 从源码运行
-python tools/build.py --zip              # 导出 Windows 版到 build/
+python tools/build.py --edition all --zip  # 导出完整版与 Demo 版到 build/
 ```
+
+发布到 Steam / itch.io 的完整流程——构建、商店素材（`tools/store_art.py`）、预告片与截图（`tools/trailer.py`）、上传脚本——见 [docs/RELEASE.md](docs/RELEASE.md)。
 
 详细的环境搭建（含国内镜像）见 [CONTRIBUTING.md](CONTRIBUTING.md)。
 
@@ -71,19 +74,22 @@ python tools/build.py --zip              # 导出 Windows 版到 build/
 
 ```
 core/DeskNest.Core/   纯 C# 游戏逻辑：状态、规则、经济、存档、国际化（不依赖 Godot）
-src/App/              程序入口、主题、音效
+src/App/              程序入口、主题、音效、背景音乐合成
 src/Art/              素材包加载（SVG 令牌替换、着色、缓存）
 src/Pet/              角色骨架、程序化动画、气泡
 src/Overlay/          桌面悬浮层：角色视图、行为、菜单、灵感对话框
 src/Studio/           工作室窗口与九个页面
+src/Trailer/           预告片模式：舞台、脚本时间线、字幕
 src/Platform/         Win32 互操作：窗口样式、键盘钩子、托盘图标、开机自启
 assets/packs/default/ 自带素材包（原创占位美术，CC0）
 assets/packs/*/       素材包格式见 docs/ASSET_PACK.md
 data/inspirations.json灵感事件定义
 i18n/                 文案：每个语言一个文件 + i18n/pages/ 下的页面片段
 tests/DeskNest.Tests/ xUnit 单元测试
-tools/                开发环境脚本、素材生成器、预览工具、构建脚本
-docs/                 架构、素材包规范、隐私说明
+tools/                开发环境脚本、素材生成器、构建、商店素材、预告片、Steam 上传脚本、发布自检
+store/                商店文案、素材成品（store/kit）、商店图用的造型定义（looks.json）
+assets/branding/      字标（Logo）
+docs/                 架构、素材包规范、隐私说明、发布指南
 ```
 
 ### 美术计划
@@ -119,6 +125,7 @@ DeskNest is an open-source desktop companion for Windows: small characters live 
 - **Studio**: nine pages — buddies, dress up, capsules, merge, wardrobe, collection, personality, visits, settings.
 - **Five languages**: 简体中文, 繁體中文, English, 日本語, 한국어.
 - **No network**: the program contains no networking code at all.
+- **Hassle-free**: synthesised background music (no audio files), a first-run guide, one instance per desktop, high-DPI aware, optional start with Windows, logs.
 
 ![Studio · dress up](docs/screenshots/studio-dressup.jpg)
 
@@ -141,7 +148,7 @@ Saves live in `%APPDATA%\DeskNest\save.json`.
 
 ### Download
 
-Grab `DeskNest-<version>-win-x64.zip` from the Releases page, unzip it and run `DeskNest.exe`. The .NET runtime is bundled. Keep the `packs` folder next to the executable.
+Grab `DeskNest-<version>-win-x64.zip` (full edition) or `DeskNest-Demo-<version>-win-x64.zip` (demo: 4 buddies, level 12, N / R capsules, save shared with the full edition) from the Releases page, unzip it and run `DeskNest.exe`. The .NET runtime is bundled. Keep the `packs` folder next to the executable.
 
 ### Building from source
 
@@ -152,8 +159,10 @@ source tools/dev-env.sh                  # Git Bash: puts this session's Godot a
 dotnet build DeskNest.sln -c Debug       # compile
 dotnet test tests/DeskNest.Tests         # unit tests for the game logic
 "$DESKNEST_GODOT" --path .               # run from source
-python tools/build.py --zip              # export the Windows build into build/
+python tools/build.py --edition all --zip  # export the full and demo builds into build/
 ```
+
+The whole road to Steam and itch.io — build, store art (`tools/store_art.py`), trailer and screenshots (`tools/trailer.py`), upload scripts — is in [docs/RELEASE.md](docs/RELEASE.md).
 
 Full setup notes, including mirrors that work from mainland China, are in [CONTRIBUTING.md](CONTRIBUTING.md).
 
@@ -161,7 +170,7 @@ Full setup notes, including mirrors that work from mainland China, are in [CONTR
 
 ```
 core/DeskNest.Core/   pure C# game logic: state, rules, economy, saves, i18n (no Godot dependency)
-src/App/              entry point, theme, sound effects
+src/App/              entry point, theme, sound effects, music synthesis
 src/Art/              art pack loading (SVG token substitution, tinting, caches)
 src/Pet/              character rig, procedural animation, speech bubble
 src/Overlay/          the desktop overlay: pet views, behaviour, menus, inspiration dialog
@@ -172,8 +181,10 @@ assets/packs/*/       pack format documented in docs/ASSET_PACK.md
 data/inspirations.json  inspiration event definitions
 i18n/                 strings: one file per language plus page fragments in i18n/pages/
 tests/DeskNest.Tests/ xUnit unit tests
-tools/                dev environment script, art generator, preview tool, build script
-docs/                 architecture, art pack spec, privacy notes
+tools/                dev environment script, art generator, build, store art, trailer, Steam upload scripts, release check
+store/                store copy, the finished store kit (store/kit), outfits used in it (looks.json)
+assets/branding/      the wordmark
+docs/                 architecture, art pack spec, privacy notes, release runbook
 ```
 
 ### Art plans

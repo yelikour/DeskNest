@@ -78,7 +78,10 @@ public sealed partial class BuddiesView : TabView
         col.AddChild(Grid(2,
             ("EXP", Bar(oc.Exp, need, Ui.Success)),
             (T("buddies.friendship"), Bar(oc.Friendship, 1000, new Color("#ff8fab")))));
-        col.AddChild(L(oc.Level >= Balance.MaxLevel ? T("buddies.maxLevel") : T("buddies.expToNext", ("n", need - oc.Exp)), 13, Ui.InkMuted));
+        string progress = oc.Level >= State.LevelCap
+            ? (State.Edition == Edition.Demo ? T("demo.levelCap", ("n", State.LevelCap)) : T("buddies.maxLevel"))
+            : T("buddies.expToNext", ("n", need - oc.Exp));
+        col.AddChild(L(progress, 13, Ui.InkMuted));
 
         col.AddChild(BuildTraits(oc));
 

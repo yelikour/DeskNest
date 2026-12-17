@@ -25,14 +25,34 @@ public sealed partial class StudioWindow : Window
 
     public string CurrentTab => _current;
 
+    /// <summary>The page on screen, for recordings that point at its buttons.</summary>
+    public Control? CurrentView => _content.GetChildren().OfType<Control>().FirstOrDefault();
+
     public StudioWindow(GameApp app)
     {
         _app = app;
-        Title = "DeskNest Studio";
-        Size = new Vector2I(1220, 840);
-        MinSize = new Vector2I(1000, 660);
+        Title = GameApp.ProductName + " Studio";
+        // Design pixels at 100 %, larger on high-density monitors, never larger than the desktop.
+        int screen = DisplayServer.GetPrimaryScreen();
+        float ui = Ui.Scale(screen);
+        Ui.ScaleContent(this, screen);
+        var area = DisplayServer.ScreenGetUsableRect(screen);
+        Size = new Vector2I((int)MathF.Min(1220 * ui, area.Size.X - 40), (int)MathF.Min(840 * ui, area.Size.Y - 40));
+        MinSize = new Vector2I((int)MathF.Min(1000 * ui, Size.X), (int)MathF.Min(660 * ui, Size.Y));
+        if (app.InTrailer)
+        {
+            // Recordings show the studio as a window floating over their stage.
+            var rect = Trailer.TrailerDirector.StudioRect;
+            Size = new Vector2I((int)rect.Size.X, (int)rect.Size.Y);
+            MinSize = Vector2I.Zero;
+            Position = new Vector2I((int)rect.Position.X, (int)rect.Position.Y);
+        }
         Theme = Ui.Theme;
         Visible = false;
+        // A real window of its own. The desktop overlay is click-through everywhere except on the
+        // characters, so a studio embedded in it could never be clicked or take keyboard focus.
+        // Trailer recordings are the exception: they capture the root viewport, so there it stays inside it.
+        ForceNative = !app.InTrailer;
         CloseRequested += () => Hide();
         _gift = Ui.PrimaryButton("");
         _gift.Pressed += () =>
@@ -102,6 +122,22 @@ public sealed partial class StudioWindow : Window
         var title = Ui.Heading("DeskNest Studio", 20);
         title.SizeFlagsHorizontal = Control.SizeFlags.ExpandFill;
         row.AddChild(title);
+        if (GameApp.IsDemo)
+        {
+            var badge = new Label { Text = "DEMO", TooltipText = T("demo.badgeTip"), MouseFilter = Control.MouseFilterEnum.Pass };
+            badge.AddThemeFontSizeOverride("font_size", 13);
+            badge.AddThemeColorOverride("font_color", Ui.InkStrong);
+            var pill = new PanelContainer { TooltipText = T("demo.badgeTip"), SizeFlagsVertical = Control.SizeFlags.ShrinkCenter };
+            pill.AddThemeStyleboxOverride("panel", Ui.StyleFlat(Ui.Accent, 10));
+            var pad = new MarginContainer();
+            pad.AddThemeConstantOverride("margin_left", 10);
+            pad.AddThemeConstantOverride("margin_right", 10);
+            pad.AddThemeConstantOverride("margin_top", 2);
+            pad.AddThemeConstantOverride("margin_bottom", 2);
+            pad.AddChild(badge);
+            pill.AddChild(pad);
+            row.AddChild(pill);
+        }
 
         row.AddChild(Chip("coins", Ui.Gold, () => State.Data.Currencies.Coins.ToString("N0")));
         row.AddChild(Chip("gems", Ui.Primary, () => State.Data.Currencies.Gems.ToString()));

@@ -56,6 +56,8 @@ public sealed partial class SettingsView : TabView
         col.AddChild(Toggle(T("setting.keystrokeSync"), s.KeystrokeSync, App.SetKeystrokeSync));
         col.AddChild(Hint(T("setting.privacyNote")));
         col.AddChild(Toggle(T("setting.keystrokeCounter"), s.ShowKeystrokeCounter, v => State.UpdateSettings(x => x.ShowKeystrokeCounter = v)));
+        col.AddChild(Toggle(T("setting.confirmQuit"), s.ConfirmQuit, v => State.UpdateSettings(x => x.ConfirmQuit = v)));
+        col.AddChild(Toggle(T("setting.showInTaskbar"), s.ShowInTaskbar, App.SetShowInTaskbar));
 
         var auto = Toggle(T("setting.launchAtLogin"), AutoStart.IsEnabled, App.SetLaunchAtLogin);
         if (!AutoStart.IsSupported)
@@ -72,6 +74,7 @@ public sealed partial class SettingsView : TabView
         var col = Col(10);
         col.AddChild(Ui.Heading(T("setting.sound"), 16));
         col.AddChild(Toggle(T("setting.mute"), s.Mute, App.SetMute));
+        col.AddChild(Toggle(T("setting.music"), s.Music, App.SetMusic));
         return Card(col);
     }
 
@@ -215,6 +218,8 @@ public sealed partial class SettingsView : TabView
     {
         var col = Col(6);
         col.AddChild(Ui.Heading(T("setting.aboutVersion", ("v", App.Version)), 16));
+        if (GameApp.IsDemo)
+            col.AddChild(Hint(T("demo.about", ("ocs", Balance.DemoMaxOcs), ("level", Balance.DemoMaxLevel)), 13));
         col.AddChild(Hint(T("setting.aboutNotAffiliated"), 13));
         col.AddChild(L(T("setting.aboutCode"), 13, Ui.InkMuted));
         col.AddChild(L(T("setting.aboutArt"), 13, Ui.InkMuted));

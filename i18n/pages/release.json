@@ -1,0 +1,25 @@
+{
+  "setting.confirmQuit": { "en": "Confirm before quitting", "zh-CN": "退出前确认", "zh-TW": "退出前確認", "ja": "終了前に確認する", "ko": "종료 전 확인" },
+  "setting.showInTaskbar": { "en": "Show in taskbar", "zh-CN": "在任务栏显示", "zh-TW": "在工作列顯示", "ja": "タスクバーに表示する", "ko": "작업 표시줄에 표시" },
+  "setting.music": { "en": "Music", "zh-CN": "背景音乐", "zh-TW": "背景音樂", "ja": "BGM", "ko": "배경 음악" },
+
+  "quit.confirm": { "en": "Quit DeskNest? Your buddies will be right here when you come back.", "zh-CN": "要退出 DeskNest 吗？伙伴们会在这里等你回来。", "zh-TW": "要結束 DeskNest 嗎？夥伴們會在這裡等你回來。", "ja": "DeskNest を終了しますか？相棒たちはここで待っていますよ。", "ko": "DeskNest를 종료할까요? 친구들은 이곳에서 기다리고 있어요." },
+  "quit.ok": { "en": "Quit", "zh-CN": "退出", "zh-TW": "結束", "ja": "終了", "ko": "종료" },
+  "quit.cancel": { "en": "Cancel", "zh-CN": "取消", "zh-TW": "取消", "ja": "キャンセル", "ko": "취소" },
+
+  "demo.badgeTip": { "en": "This is the DeskNest demo. The full game adds more buddies, more pieces and more to do.", "zh-CN": "这是 DeskNest 的 Demo。完整版会有更多伙伴、更多部件和更多玩法。", "zh-TW": "這是 DeskNest 的 Demo。完整版會有更多夥伴、更多部件和更多玩法。", "ja": "これは DeskNest のデモ版です。製品版ではもっと多くの相棒、パーツ、遊び方が追加されます。", "ko": "DeskNest 데모 버전입니다. 정식 버전에는 더 많은 친구, 부품, 콘텐츠가 추가됩니다." },
+  "demo.about": { "en": "What the demo contains: up to {ocs} buddies, level {level}, and N / R pieces from the capsule machine. Your save carries over to the full game.", "zh-CN": "Demo 内容：最多 {ocs} 位伙伴，等级上限 {level}，扭蛋只出 N / R 部件。存档可直接带到完整版。", "zh-TW": "Demo 內容：最多 {ocs} 位夥伴，等級上限 {level}，扭蛋只出 N / R 部件。存檔可直接帶到完整版。", "ja": "デモ版の内容：相棒は最大 {ocs} 体、レベルは {level} まで、カプセルガチャから出るのは N / R のパーツです。セーブデータは製品版に引き継がれます。", "ko": "데모 버전 내용: 친구 최대 {ocs}명, 최고 레벨 {level}, 캡슐 뽑기에서는 N / R 부품만 나옵니다. 세이브는 정식 버전으로 이어집니다." },
+  "demo.levelCap": { "en": "Demo level cap ({n})", "zh-CN": "Demo 版等级上限（{n} 级）", "zh-TW": "Demo 版等級上限（{n} 級）", "ja": "デモ版のレベル上限（Lv.{n}）", "ko": "데모 최고 레벨 (Lv.{n})" },
+  "error.demoLimit": { "en": "The demo has room for this many buddies only.", "zh-CN": "Demo 版的伙伴数量已到上限。", "zh-TW": "Demo 版的夥伴數量已到上限。", "ja": "デモ版で一緒にいられる相棒の数は上限です。", "ko": "데모 버전에서는 더 이상 친구를 들일 수 없어요." },
+  "error.demoLocked": { "en": "This one is kept for the full game.", "zh-CN": "这件要等完整版才能获得。", "zh-TW": "這件要等完整版才能獲得。", "ja": "これは製品版で手に入ります。", "ko": "이 부품은 정식 버전에서 얻을 수 있어요." },
+
+  "toast.milestoneDisc": { "en": "Collection milestone: {n} pieces discovered!", "zh-CN": "图鉴里程碑：已发现 {n} 件部件！", "zh-TW": "圖鑑里程碑：已發現 {n} 件部件！", "ja": "図鑑マイルストーン：{n} 個のパーツを発見！", "ko": "도감 마일스톤: 부품 {n}개를 발견했어요!" },
+  "toast.milestoneSet": { "en": "Outfit set complete: {set}!", "zh-CN": "集齐了「{set}」套装！", "zh-TW": "集齊了「{set}」套裝！", "ja": "「{set}」セットをコンプリート！", "ko": "「{set}」 세트를 모두 모았어요!" },
+  "toast.demoComplete": { "en": "You've found everything the demo has. Thank you for playing this far!", "zh-CN": "Demo 的收集全部完成，谢谢你玩到这里！", "zh-TW": "Demo 的收藏全部完成，謝謝你玩到這裡！", "ja": "デモ版の収集をすべて達成しました。ここまで遊んでくれてありがとう！", "ko": "데모의 수집을 모두 완료했어요. 여기까지 함께해 주셔서 고마워요!" },
+
+  "welcome.title": { "en": "Welcome to DeskNest!", "zh-CN": "欢迎来到 DeskNest！", "zh-TW": "歡迎來到 DeskNest！", "ja": "DeskNest へようこそ！", "ko": "DeskNest에 오신 것을 환영해요!" },
+  "welcome.l1": { "en": "Click a buddy's head to pat it, its body to poke, hold to stroke, drag to move.", "zh-CN": "点头部是摸摸，点身体是戳一戳，按住是抚摸，拖动可以挪位置。", "zh-TW": "點頭部是摸摸，點身體是戳一戳，按住是撫摸，拖曳可以挪位置。", "ja": "頭をクリックでなでる、体でつつく、長押しでさする、ドラッグで移動。", "ko": "머리를 누르면 쓰다듬고, 몸을 누르면 쿡쿡 찌르고, 길게 누르면 쓸어주고, 끌면 옮길 수 있어요." },
+  "welcome.l2": { "en": "Right-click for the menu; the icon by the clock switches modes and starts focus timers.", "zh-CN": "右键打开菜单；时钟旁的托盘图标可以切换模式、开始专注计时。", "zh-TW": "右鍵開啟選單；時鐘旁的系統匣圖示可以切換模式、開始專注計時。", "ja": "右クリックでメニュー。時計のそばのトレイアイコンからモード変更と集中タイマー。", "ko": "오른쪽 클릭으로 메뉴를 열고, 시계 옆 트레이 아이콘에서 모드 변경과 집중 타이머를 쓸 수 있어요." },
+  "welcome.l3": { "en": "In the studio you dress them up, pull capsules and watch them grow.", "zh-CN": "在工作室里给它们换装、扭蛋，看它们慢慢长大。", "zh-TW": "在工作室裡幫它們換裝、扭蛋，看它們慢慢長大。", "ja": "スタジオでは着せかえやカプセルガチャ、成長の様子を見られます。", "ko": "스튜디오에서 꾸미고 뽑기를 하며 친구들이 자라는 걸 지켜볼 수 있어요." },
+  "welcome.gotIt": { "en": "Got it", "zh-CN": "知道了", "zh-TW": "知道了", "ja": "わかった", "ko": "알겠어요" }
+}

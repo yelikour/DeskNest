@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cuxo6vdc8w2tb"
-path="res://.godot/imported/studio-dressup.jpg-31685dcc9783d26ce2d2b3ff3541b71c.ctex"
+uid="uid://mxei78j8wesr"
+path="res://.godot/imported/logo-white.png-f11bafdf94ca38a0041b11d6edad7788.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://docs/screenshots/studio-dressup.jpg"
-dest_files=["res://.godot/imported/studio-dressup.jpg-31685dcc9783d26ce2d2b3ff3541b71c.ctex"]
+source_file="res://assets/branding/logo-white.png"
+dest_files=["res://.godot/imported/logo-white.png-f11bafdf94ca38a0041b11d6edad7788.ctex"]
 
 [params]
 

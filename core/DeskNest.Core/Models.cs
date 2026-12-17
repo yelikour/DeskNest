@@ -27,6 +27,9 @@ public enum TintChannel { None, Skin, Hair, Eye, Accent }
 
 public enum ItemSource { Starter, Gacha, Craft, Reward, Custom }
 
+/// <summary>Which build is running. The demo cuts content so that the full game has somewhere to go.</summary>
+public enum Edition { Full, Demo }
+
 /// <summary>Desktop placement mode.</summary>
 public enum Mode { Stand, Row, Corner }
 
@@ -199,6 +202,8 @@ public sealed class Settings
     /// <summary>'primary' or 'all' displays.</summary>
     public string Displays { get; set; } = "primary";
     public bool Mute { get; set; }
+    /// <summary>The synthesised lo-fi loop; off when the player wants a quiet desktop.</summary>
+    public bool Music { get; set; } = true;
     public float Opacity { get; set; } = 1f;
     public bool ReduceMotion { get; set; }
     public int OfflineCapHours { get; set; } = 8;

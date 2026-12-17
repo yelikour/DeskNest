@@ -1,0 +1,52 @@
+[
+  {
+    "name": "hero",
+    "colors": { "skin": 0, "hair": 4, "eye": 0, "accent": 1 },
+    "slots": {
+      "ahoge": "ahoge/curl", "ears": "ears/cat", "tail": "tail/cat",
+      "hairFront": "hair-front/side-swept", "hairBack": "hair-back/ponytail",
+      "eyes": "eyes/oval", "mouth": "mouth/open-laugh", "blush": "blush/round",
+      "tops": "tops/hoodie", "bottoms": "bottoms/shorts", "shoes": "shoes/sneakers"
+    }
+  },
+  {
+    "name": "scholar",
+    "colors": { "skin": 1, "hair": 1, "eye": 3, "accent": 3 },
+    "slots": {
+      "hat": "hat/beret", "glasses": "glasses/round",
+      "hairFront": "hair-front/hime-cut", "hairBack": "hair-back/long",
+      "eyes": "eyes/cat", "mouth": "mouth/smile", "blush": "blush/lines",
+      "tops": "tops/sweater", "sleeves": "sleeves/long", "bottoms": "bottoms/pleated", "shoes": "shoes/mary-janes"
+    }
+  },
+  {
+    "name": "bunny",
+    "colors": { "skin": 2, "hair": 6, "eye": 5, "accent": 5 },
+    "slots": {
+      "ears": "ears/bunny", "hairAccessory": "hair-accessory/ribbon",
+      "hairFront": "hair-front/straight-bangs", "hairBack": "hair-back/twintails",
+      "eyes": "eyes/dot", "mouth": "mouth/grin", "blush": "blush/hearts",
+      "tops": "tops/sailor", "sleeves": "sleeves/puff", "bottoms": "bottoms/skirt", "shoes": "shoes/sneakers"
+    }
+  },
+  {
+    "name": "fox",
+    "colors": { "skin": 3, "hair": 8, "eye": 2, "accent": 0 },
+    "slots": {
+      "ears": "ears/fox", "tail": "tail/fox", "ahoge": "ahoge/heart", "glasses": "glasses/half-moon",
+      "hairFront": "hair-front/curly", "hairBack": "hair-back/bob-back",
+      "eyes": "eyes/oval", "mouth": "mouth/cat", "blush": "blush/round",
+      "tops": "tops/suit", "sleeves": "sleeves/long", "bottoms": "bottoms/pants", "shoes": "shoes/boots"
+    }
+  },
+  {
+    "name": "sunny",
+    "colors": { "skin": 4, "hair": 3, "eye": 4, "accent": 2 },
+    "slots": {
+      "hat": "hat/bucket", "sidelocks": "sidelocks/short",
+      "hairFront": "hair-front/spiky", "hairBack": "hair-back/short-back",
+      "eyes": "eyes/sleepy", "mouth": "mouth/tongue", "blush": "blush/lines",
+      "tops": "tops/tshirt", "bottoms": "bottoms/shorts", "shoes": "shoes/sneakers"
+    }
+  }
+]

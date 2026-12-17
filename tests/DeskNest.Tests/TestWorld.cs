@@ -57,13 +57,13 @@ internal static class TestWorld
     public static PartDef Part(Catalog catalog, Slot slot, Rarity rarity) =>
         catalog.Parts.Values.First(p => p.Slot == slot && p.Rarity == rarity && p.Source == ItemSource.Gacha);
 
-    public static GameState State(FakeClock? clock = null, uint seed = 1, IReadOnlyList<InspirationDef>? inspirations = null)
+    public static GameState State(FakeClock? clock = null, uint seed = 1, IReadOnlyList<InspirationDef>? inspirations = null, Edition edition = Edition.Full)
     {
         clock ??= Clock();
         var catalog = Catalog();
         var i18n = English();
         var save = GameState.NewSave(catalog, clock, n => i18n.T("oc.defaultName", ("n", n)));
-        return new GameState(save, catalog, i18n, clock, new Rng(seed), inspirations ?? []);
+        return new GameState(save, catalog, i18n, clock, new Rng(seed), inspirations ?? [], edition);
     }
 
     /// <summary>Collect everything the state emits from now on.</summary>

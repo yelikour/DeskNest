@@ -21,6 +21,7 @@ public sealed partial class GameApp : Node
     public GameState State { get; private set; } = null!;
     public PackLoader Art { get; } = new();
     public Sfx Sfx { get; private set; } = null!;
+    public Music Music { get; private set; } = null!;
     public StudioWindow Studio { get; private set; } = null!;
     public IReadOnlyList<PetOverlay> Overlays => _overlays;
     public IReadOnlyList<string> Warnings => _warnings;
@@ -84,22 +85,40 @@ public sealed partial class GameApp : Node
             "DeskNest 无法启动：找不到可用的素材包。\n请确认 DeskNest.exe 旁边有 packs\\default 文件夹（里面应有 pack.json）。\n\n" +
             "DeskNest could not start: no art pack was found.\nPlease keep the packs\\default folder (containing pack.json) next to DeskNest.exe.\n\n" +
             "Details / 详细信息: ";
-        DisplayServer.DialogShow("DeskNest", message + e.Message, ["OK"], Callable.From<int, string>((_, _) => GetTree().Quit(1)));
+        DisplayServer.DialogShow(ProductName, message + e.Message, ["OK"], Callable.From<int, string>((_, _) => GetTree().Quit(1)));
     }
 
     private void Start()
     {
+        ParseArgs();
         // Tests and screenshots point DESKNEST_USER_DIR at a scratch folder so they never touch a real save.
-        _userDir = System.Environment.GetEnvironmentVariable("DESKNEST_USER_DIR") is { Length: > 0 } scratch
-            ? scratch
-            : ProjectSettings.GlobalizePath("user://");
+        // A recording never touches it either: it always plays in a scratch profile of its own.
+        _userDir = _trailer != null
+            ? System.IO.Path.Combine(System.IO.Path.GetTempPath(), "desknest-trailer")
+            : System.Environment.GetEnvironmentVariable("DESKNEST_USER_DIR") is { Length: > 0 } scratch
+                ? scratch
+                : ProjectSettings.GlobalizePath("user://");
+        if (_trailer != null && System.IO.File.Exists(SavePath)) System.IO.File.Delete(SavePath); // the same first frame every time
+        if (_trailer != null) Ui.ScaleOverride = 1f;
         System.IO.Directory.CreateDirectory(_userDir);
         DirAccess.MakeDirRecursiveAbsolute(ProjectSettings.GlobalizePath("user://packs"));
         // Player-uploaded pieces live in the user folder and are indexed as if they were a pack named "custom".
         CustomPieces.Dir = System.IO.Path.Combine(_userDir, "custom-parts");
         DirAccess.MakeDirRecursiveAbsolute(CustomPieces.Dir);
         Art.RegisterPackDir("custom", CustomPieces.Dir);
-        ParseArgs();
+
+        // One DeskNest per desktop: a second copy (a double launch, Steam starting it again) would add a
+        // second tray icon and keyboard hook, and both would write the same save.
+        if (!SingleInstance.Acquire(SingleInstance.KeyFor(_userDir, IsDemo ? "demo" : "full")))
+        {
+            if (_smokeFrame >= 0) GD.Print("SMOKE BUSY: another instance is running");
+            else DisplayServer.DialogShow(ProductName,
+                "DeskNest 已经在运行了，请看任务栏右侧的托盘图标。\nDeskNest is already running. Look for its icon in the notification area next to the clock.",
+                ["OK"], Callable.From<int, string>((_, _) => GetTree().Quit()));
+            SetProcess(false);
+            GetTree().Quit(3);
+            return;
+        }
 
         // 1. Art, then the save (or a fresh one), then everything that depends on both.
         var (packs, packWarnings) = Art.LoadAll();
@@ -116,26 +135,73 @@ public sealed partial class GameApp : Node
             BackupBrokenSave();
         }
 
-        var i18n = LoadI18n(save?.Settings.Locale ?? DetectLocale());
+        // A recording is the same picture every time: one language, a tidy desktop, fixed dice.
+        Locale locale = _trailer is { Length: > 0 } code ? I18n.FromCode(code) : save?.Settings.Locale ?? DetectLocale();
+        var i18n = LoadI18n(locale);
         if (save == null) save = GameState.NewSave(new Catalog(packs), clock, n => i18n.T("oc.defaultName", ("n", n)));
         var catalog = new Catalog(packs, save.CustomParts);
-        State = new GameState(save, catalog, i18n, clock, Rng.FromRandom(), LoadInspirations());
+        State = new GameState(save, catalog, i18n, clock, _trailer != null ? new Rng(7) : Rng.FromRandom(), LoadInspirations(), IsDemo ? Edition.Demo : Edition.Full);
+        if (_trailer != null)
+        {
+            save.Settings.Locale = locale;
+            save.TutorialDone = true;
+            save.Settings.Displays = "primary";
+            save.Settings.Mute = false;
+            save.Settings.Music = true;
+            save.Settings.ReduceMotion = false;
+            save.Settings.ShowKeystrokeCounter = true;
+            save.Settings.KeystrokeSync = true;
+        }
         State.Emitted += OnGameEvents;
         State.Changed += () => _dirty = true;
         State.ApplyOfflineGain();
         if (!State.Data.TutorialDone && State.Data.Ocs.FirstOrDefault() is { } first) FirstRunHintOcId = first.Id;
         if (_importPng != null) ImportPng(_importPng);
+        if (_renderLooks != null)
+        {
+            // Store artwork: rasterise the chosen outfits at full resolution and leave.
+            int count = LookExport.Run(Art, State.Catalog, ProjectSettings.GlobalizePath("res://store/looks.json"), _renderLooks);
+            GD.Print($"looks exported: {count}");
+            _quitting = true;
+            GetTree().Quit();
+            return;
+        }
 
         // 2. Presentation.
         Sfx = new Sfx { Mute = State.Data.Settings.Mute };
         AddChild(Sfx);
+        Music = new Music();
+        if (_trailer != null) Music.WaitUntilRendered(); // the soundtrack must be there from the first frame
+        AddChild(Music);
+        Music.Enabled = _trailer != null || State.Data.Settings.Music && !State.Data.Settings.Mute;
         SetupWindows();
         Studio = new StudioWindow(this);
 
-        // 3. Platform services.
-        SetupTray();
-        if (State.Data.Settings.KeystrokeSync) StartHook();
-        Engine.MaxFps = State.Data.Settings.MaxFps;
+        if (_trailer != null)
+        {
+            // A fixed 1920x1080 stage in place of the desktop, with the studio embedded in it.
+            var stage = GetTree().Root;
+            stage.ContentScaleMode = Window.ContentScaleModeEnum.Disabled;
+            stage.Position = Vector2I.Zero;
+            stage.Size = new Vector2I(Trailer.TrailerDirector.StageWidth, Trailer.TrailerDirector.StageHeight);
+            if (MainOverlay is { } main)
+            {
+                main.GroundOffset = Trailer.TrailerDirector.Taskbar;
+                main.Scripted = true;
+            }
+            var director = new Trailer.TrailerDirector(this) { ShowCaptions = OS.HasFeature("movie") };
+            foreach (var (at, path) in _captures) director.CaptureAt(at, path);
+            AddChild(director);
+            Engine.MaxFps = 60;
+        }
+
+        // 3. Platform services (a recording runs without them: no tray icon, no keyboard hook).
+        if (_trailer == null)
+        {
+            SetupTray();
+            if (State.Data.Settings.KeystrokeSync) StartHook();
+            Engine.MaxFps = State.Data.Settings.MaxFps;
+        }
 
         if (_startMode is "stand" or "row" or "corner" && State.Data.Ocs.FirstOrDefault() is { } firstOc) firstOc.Mode = _startMode switch
         {
@@ -145,7 +211,7 @@ public sealed partial class GameApp : Node
         };
         if (_startTab != null) OpenStudio(_startTab);
 
-        GD.Print($"DeskNest {Version} ready. {packs.Count} pack(s), {State.Data.Ocs.Count} character(s), save: {SavePath}");
+        GD.Print($"{ProductName} {Version} ready. {packs.Count} pack(s), {State.Data.Ocs.Count} character(s), save: {SavePath}, log: {ProjectSettings.GlobalizePath("user://logs/godot.log")}");
         foreach (var w in _warnings) GD.PushWarning(w);
     }
 
@@ -154,8 +220,17 @@ public sealed partial class GameApp : Node
 
     // ---- start-up pieces ------------------------------------------------------
 
+    /// <summary>True for the demo build (export preset "Windows Demo"): a cut-down catalogue, see <see cref="Balance"/>.</summary>
+    public static bool IsDemo { get; private set; }
+
+    public static string ProductName => IsDemo ? "DeskNest Demo" : "DeskNest";
+
     private void ParseArgs()
     {
+        IsDemo = OS.HasFeature("demo");
+        if (float.TryParse(System.Environment.GetEnvironmentVariable("DESKNEST_UI_SCALE"), System.Globalization.NumberStyles.Float,
+                System.Globalization.CultureInfo.InvariantCulture, out float uiScale) && uiScale is >= 0.5f and <= 4f)
+            Ui.ScaleOverride = uiScale;
         foreach (var a in OS.GetCmdlineArgs().Concat(OS.GetCmdlineUserArgs()))
         {
             if (a == "--smoke-test") _smokeFrame = 180;
@@ -171,10 +246,37 @@ public sealed partial class GameApp : Node
             else if (a == "--debug-layout") _debugLayout = 150;
             else if (a.StartsWith("--demo=", StringComparison.Ordinal)) _demoAt = double.Parse(a["--demo=".Length..], System.Globalization.CultureInfo.InvariantCulture);
             else if (a.StartsWith("--import-png=", StringComparison.Ordinal)) _importPng = a["--import-png=".Length..];
+            else if (a == "--edition=demo") IsDemo = true; // the same switch the export preset bakes in
+            else if (a.StartsWith("--export-music=", StringComparison.Ordinal)) _exportMusic = a["--export-music=".Length..];
+            else if (a.StartsWith("--capture=", StringComparison.Ordinal))
+            {
+                // '<seconds>|<path>': a still from a trailer run at that moment.
+                var parts = a["--capture=".Length..].Split('|');
+                if (parts.Length == 2 && double.TryParse(parts[0], System.Globalization.NumberStyles.Float, System.Globalization.CultureInfo.InvariantCulture, out double at))
+                    _captures.Add((at, parts[1]));
+            }
+            else if (a.StartsWith("--render-looks=", StringComparison.Ordinal)) _renderLooks = a["--render-looks=".Length..];
+            else if (a == "--trailer" || a.StartsWith("--trailer=", StringComparison.Ordinal)) _trailer = a == "--trailer" ? "" : a["--trailer=".Length..];
+            else if (a.StartsWith("--click=", StringComparison.Ordinal))
+            {
+                // "x,y|frame|studio|left" by default. The spot may also be "pet" (first buddy) or
+                // "menu:<command>" (an entry of the open context menu); target "desktop" posts to the overlay.
+                var parts = a["--click=".Length..].Split('|');
+                if (parts.Length >= 2 && int.TryParse(parts[1], out int frame))
+                    _clicks.Add(new Click(frame, parts[0], parts.Length > 2 && parts[2] == "desktop", parts.Length > 3 && parts[3] == "right"));
+            }
         }
+        // A smoke run waits for its last scripted click to land before judging the result.
+        if (_smokeFrame >= 0) _smokeFrame = Math.Max(_smokeFrame, _clicks.Select(c => c.Frame).DefaultIfEmpty(0).Max() + 40);
     }
 
     private string? _importPng;
+    private string? _renderLooks;
+    private readonly List<(double At, string Path)> _captures = [];
+    private string? _exportMusic;
+    private readonly record struct Click(int Frame, string At, bool Desktop, bool Right);
+    private readonly List<Click> _clicks = [];
+    private int _frame;
 
     /// <summary>Automation hook: import one PNG as a custom piece, put it on the first buddy, then open the dress-up page.</summary>
     private void ImportPng(string path)
@@ -317,6 +419,7 @@ public sealed partial class GameApp : Node
         var area = DisplayServer.ScreenGetUsableRect(screen);
         w.Position = area.Position;
         w.Size = area.Size;
+        Ui.ScaleContent(w, screen);
     }
 
     private void SetupWindows()
@@ -328,7 +431,7 @@ public sealed partial class GameApp : Node
         root.AlwaysOnTop = State.Data.Settings.AlwaysOnTop;
         root.Unresizable = true;
         root.Unfocusable = true;
-        root.Title = "DeskNest";
+        root.Title = ProductName;
         FitToWorkArea(root, primary);
         AddOverlay(root, primary);
 
@@ -337,7 +440,7 @@ public sealed partial class GameApp : Node
             for (int i = 0; i < DisplayServer.GetScreenCount(); i++)
             {
                 if (i == primary) continue;
-                var w = new Window { Borderless = true, TransparentBg = true, Unresizable = true, Unfocusable = true, AlwaysOnTop = State.Data.Settings.AlwaysOnTop, Title = "DeskNest" };
+                var w = new Window { Borderless = true, TransparentBg = true, Unresizable = true, Unfocusable = true, AlwaysOnTop = State.Data.Settings.AlwaysOnTop, Title = ProductName };
                 AddChild(w);
                 FitToWorkArea(w, i);
                 AddOverlay(w, i);
@@ -373,7 +476,7 @@ public sealed partial class GameApp : Node
             for (int i = 0; i < DisplayServer.GetScreenCount(); i++)
             {
                 if (i == primary || _overlays.Any(o => o.ScreenIndex == i)) continue;
-                var w = new Window { Borderless = true, TransparentBg = true, Unresizable = true, Unfocusable = true, AlwaysOnTop = State.Data.Settings.AlwaysOnTop, Title = "DeskNest" };
+                var w = new Window { Borderless = true, TransparentBg = true, Unresizable = true, Unfocusable = true, AlwaysOnTop = State.Data.Settings.AlwaysOnTop, Title = ProductName };
                 AddChild(w);
                 FitToWorkArea(w, i);
                 AddOverlay(w, i);
@@ -430,6 +533,7 @@ public sealed partial class GameApp : Node
             new TrayItem("toggle:top", tr.T("setting.alwaysOnTop"), Checked: s.AlwaysOnTop),
             new TrayItem("toggle:sync", tr.T("setting.keystrokeSync"), Checked: s.KeystrokeSync),
             new TrayItem("toggle:mute", tr.T("setting.mute"), Checked: s.Mute),
+            new TrayItem("toggle:music", tr.T("setting.music"), Checked: s.Music),
             new TrayItem("sep3", "", SeparatorBefore: true, Enabled: false),
             new TrayItem("settings", tr.T("menu.settings")),
             new TrayItem("quit", tr.T("menu.quit")),
@@ -460,6 +564,11 @@ public sealed partial class GameApp : Node
             case "toggle:mute":
                 State.UpdateSettings(s => s.Mute = !s.Mute);
                 Sfx.Mute = State.Data.Settings.Mute;
+                Music.Enabled = State.Data.Settings.Music && !State.Data.Settings.Mute;
+                break;
+            case "toggle:music":
+                State.UpdateSettings(s => s.Music = !s.Music);
+                Music.Enabled = State.Data.Settings.Music && !State.Data.Settings.Mute;
                 break;
         }
         RefreshTray();
@@ -539,11 +648,24 @@ public sealed partial class GameApp : Node
             Studio?.TickLight();
         }
 
+        if (_exportMusic != null && Music.IsReady)
+        {
+            string path = _exportMusic;
+            _exportMusic = null;
+            try
+            {
+                Music.ExportWav(path);
+                GD.Print($"Music exported to {path}");
+            }
+            catch (Exception e) { GD.PushWarning($"Music export failed: {e.Message}"); }
+        }
         if (_debugLayout >= 0 && _debugLayout-- <= 0)
         {
             _debugLayout = -1;
             Studio?.DumpLayout();
         }
+        _frame++;
+        foreach (var click in _clicks.Where(c => c.Frame == _frame)) ProbeClick(click);
         if (_demoAt >= 0 && _time >= _demoAt)
         {
             _demoAt = -1;
@@ -553,14 +675,14 @@ public sealed partial class GameApp : Node
         {
             try
             {
-                Viewport target = _shotTarget == "studio" && Studio != null ? Studio.GetViewport() : GetViewport();
+                Viewport target = _shotTarget == "studio" && Studio != null ? StudioViewport() : GetViewport();
                 target.GetTexture().GetImage().SavePng(_shotPath);
                 GD.Print($"Screenshot saved to {_shotPath}");
             }
             catch (Exception e) { GD.PushWarning($"Screenshot failed: {e.Message}"); }
             _shotPath = null;
         }
-        if (_smokeFrame >= 0 && _smokeFrame-- <= 0 && _shotPath == null) FinishSmokeTest();
+        if (_smokeFrame >= 0 && _smokeFrame-- <= 0 && _shotPath == null && _exportMusic == null) FinishSmokeTest();
     }
 
     public override void _Notification(int what)
@@ -580,6 +702,7 @@ public sealed partial class GameApp : Node
 
     public void Save()
     {
+        if (_trailer != null) return; // recordings leave nothing behind
         try
         {
             State.Data.LastSeen = State.Clock.NowMs;
@@ -600,7 +723,21 @@ public sealed partial class GameApp : Node
         Studio.Show(tab);
     }
 
+    /// <summary>Quit, asking first unless the player switched the confirmation off.</summary>
     public void RequestQuit()
+    {
+        if (_quitting) return;
+        if (State.Data.Settings.ConfirmQuit && _smokeFrame < 0 && _trailer == null)
+        {
+            var tr = State.I18n;
+            DisplayServer.DialogShow(ProductName, tr.T("quit.confirm"), [tr.T("quit.cancel"), tr.T("quit.ok")],
+                Callable.From<int, string>((index, _) => { if (index == 1) QuitNow(); }));
+            return;
+        }
+        QuitNow();
+    }
+
+    private void QuitNow()
     {
         if (_quitting) return;
         _quitting = true;
@@ -628,7 +765,21 @@ public sealed partial class GameApp : Node
     {
         State.UpdateSettings(s => s.Mute = mute);
         Sfx.Mute = mute;
+        Music.Enabled = State.Data.Settings.Music && !mute;
         RefreshTray();
+    }
+
+    public void SetMusic(bool on)
+    {
+        State.UpdateSettings(s => s.Music = on);
+        Music.Enabled = on && !State.Data.Settings.Mute;
+        RefreshTray();
+    }
+
+    public void SetShowInTaskbar(bool on)
+    {
+        State.UpdateSettings(s => s.ShowInTaskbar = on);
+        ApplyOverlaySettings();
     }
 
     public void SetAlwaysOnTop(bool on)
@@ -701,8 +852,8 @@ public sealed partial class GameApp : Node
         {
             switch (e.Kind)
             {
-                case EventKind.Milestone when e.Text != null:
-                    Toast(I18nText("toast.milestone", ("n", e.Text)));
+                case EventKind.Milestone:
+                    Toast(MilestoneText(e));
                     break;
                 case EventKind.FocusDone:
                     Toast(I18nText("toast.focusDone", ("n", e.Amount)));
@@ -716,13 +867,87 @@ public sealed partial class GameApp : Node
         if (structureChanged) RefreshTray();
     }
 
+    /// <summary>
+    /// Posts a real Windows mouse click to the studio window, without touching the cursor. This is
+    /// how automated runs check that the window actually receives input (an embedded, click-through
+    /// window would render fine and still ignore every click).
+    /// </summary>
+    private void ProbeClick(Click click)
+    {
+        int x, y;
+        var overlay = _overlays.FirstOrDefault();
+        bool desktop = click.Desktop;
+        if (click.At == "welcome")
+        {
+            if (overlay == null || !overlay.WelcomeButton(out var button)) { GD.Print($"probe: no welcome card for {click.At}"); return; }
+            (x, y) = (button.X, button.Y);
+            desktop = true;
+        }
+        else if (click.At == "pet")
+        {
+            if (overlay == null || !overlay.PetCentre(out var centre)) { GD.Print($"probe: no buddy for {click.At}"); return; }
+            (x, y) = (centre.X, centre.Y);
+            desktop = true;
+        }
+        else if (click.At.StartsWith("menu:", StringComparison.Ordinal))
+        {
+            if (overlay == null || !overlay.MenuItemAt(click.At["menu:".Length..], out var entry)) { GD.Print($"probe: no menu entry for {click.At}"); return; }
+            (x, y) = (entry.X, entry.Y);
+            desktop = true;
+        }
+        else
+        {
+            var parts = click.At.Split(',');
+            if (parts.Length != 2 || !int.TryParse(parts[0], out x) || !int.TryParse(parts[1], out y)) return;
+        }
+        nint hwnd = WindowChrome.HandleOf(desktop ? GetTree().Root : Studio);
+        nint pos = (nint)((y << 16) | (x & 0xFFFF));
+        uint down = click.Right ? Win32.WmRButtonDown : Win32.WmLButtonDown;
+        uint up = click.Right ? Win32.WmRButtonUp : Win32.WmLButtonUp;
+        Win32.PostMessageW(hwnd, Win32.WmMouseMove, nuint.Zero, pos);
+        Win32.PostMessageW(hwnd, down, (nuint)1, pos);
+        Win32.PostMessageW(hwnd, up, nuint.Zero, pos);
+        GD.Print($"clicked {click.At} on the {(desktop ? "desktop" : "studio")} window {hwnd} at ({x}, {y}){(click.Right ? " right" : "")}");
+    }
+
+    /// <summary>Milestones arrive as bare identifiers or counts; turn them into something worth reading.</summary>
+    private string MilestoneText(GameEvent e)
+    {
+        var tr = State.I18n;
+        if (e.Text == "demoComplete") return tr.T("toast.demoComplete");
+        if (e.Text is { } text && text.StartsWith("set:", StringComparison.Ordinal))
+        {
+            string id = text[4..];
+            string name = tr.Has("collection.set." + id) ? tr.T("collection.set." + id) : id;
+            return tr.T("toast.milestoneSet", ("set", name));
+        }
+        return tr.T("toast.milestoneDisc", ("n", e.Amount));
+    }
+
     // ---- automation used by tests and CI ----------------------------------------------------
+
+    /// <summary>Where the studio is drawn: its own native window normally, the root viewport while recording.</summary>
+    private Viewport StudioViewport() => Studio.ForceNative ? Studio : GetViewport();
+
+    /// <summary>True while recording the trailer: everything is staged inside the root viewport and scripted.</summary>
+    public bool InTrailer => _trailer != null;
+
+    /// <summary>The overlay on the primary display, where recordings stage their scene.</summary>
+    public PetOverlay? MainOverlay => _overlays.FirstOrDefault();
+
+    /// <summary>Feed a key press down the same path the keyboard hook uses; recordings type with it.</summary>
+    public void PostKeystroke(bool left) => _keys.Enqueue(left);
+
+    /// <summary>Start a focus timer exactly as the tray and the studio do.</summary>
+    public void BeginFocus(int minutes) => StartFocus(minutes);
+
+    private string? _trailer;
 
     private void FinishSmokeTest()
     {
         Save();
         int views = _overlays.Sum(o => o.GetChildCount());
-        GD.Print($"SMOKE OK overlays={_overlays.Count} children={views} ocs={State.Data.Ocs.Count} parts={State.Catalog.Parts.Count} hook={_hook?.IsRunning} tray={_tray?.IsRunning}");
+        GD.Print($"SMOKE OK overlays={_overlays.Count} children={views} uiScale={Ui.Scale(DisplayServer.GetPrimaryScreen()):0.##} overlayView={_overlays.FirstOrDefault()?.ViewSize} studioSize={Studio.Size} studioView={Studio.GetVisibleRect().Size} menu=[{_overlays.FirstOrDefault()?.MenuInfo}] pass={_overlays.FirstOrDefault()?.ClickThrough} welcome={_overlays.FirstOrDefault()?.WelcomeOpen} tutorialDone={State.Data.TutorialDone} petSize={State.Data.Ocs.FirstOrDefault()?.Size} ocs={State.Data.Ocs.Count} parts={State.Catalog.Parts.Count} hook={_hook?.IsRunning} tray={_tray?.IsRunning} tab={Studio.CurrentTab} studioVisible={Studio.Visible} studioHwnd={WindowChrome.HandleOf(Studio)} studioExStyle=0x{(long)Win32.GetWindowLongPtr(WindowChrome.HandleOf(Studio), Win32.GwlExStyle):X} edition={(IsDemo ? "demo" : "full")}");
         GetTree().Quit(0);
     }
 }

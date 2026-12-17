@@ -18,7 +18,7 @@ You need:
 | Godot | **4.8, .NET build** | The download's name ends in `mono_win64`; the plain build cannot run C#. |
 | .NET SDK | **10** | Godot 4.8's C# bindings target .NET 10. |
 | Git for Windows | any | Its Git Bash runs the helper scripts. |
-| Python | 3.10 or newer | Only for the art generator, the icon build and the packaging script. No packages needed. |
+| Python | 3.10 or newer | Only for the helper scripts (build, art generator, icon, store kit, trailer, release check). The build itself needs no packages; the others say what they need with each command. |
 
 ### Step by step
 
@@ -73,6 +73,11 @@ All commands are run from the repository root in Git Bash, after `source tools/d
 | Regenerate the bundled pack | `python tools/artgen/generate_default_pack.py` |
 | Rebuild the icon | `python tools/make_icon.py` |
 | Export the Windows build (+ zip) | `python tools/build.py --zip` |
+| Export the demo edition as well | `python tools/build.py --edition all --zip` |
+| Generate the Steam / itch.io store kit | `python tools/store_art.py --edition demo` (needs Pillow 10+ and numpy) |
+| Record the trailer and the store screenshots | `python tools/trailer.py` (needs ffmpeg) |
+| Prepare a SteamPipe upload | `python tools/steam/prepare.py --edition demo --app <App ID> --depot <Depot ID>` |
+| Check that a release is complete | `python tools/release_check.py --tests --smoke` (Pillow and ffprobe optional) |
 
 The quotation marks around `--screenshot=...` matter: its parts are separated by `|`, which the
 shell would otherwise treat as a pipe.
@@ -90,6 +95,13 @@ Flags go **after** `--` so Godot does not try to interpret them.
 | `--demo=<seconds>` | Scripted moment at that time: a pat, a line, a dance, rewards. |
 | `--import-png=<path>` | Import an image as a custom piece, put it on the first buddy, open the dress-up page. |
 | `--debug-layout` | At frame 150, print the studio's layout and list anything that sticks out of the page. |
+| `--click=x,y\|frame\|studio\|left` | Post one click at a frame. The spot can also be `pet` or `welcome`, or `menu:<command>` for an entry of the open context menu; `desktop` targets the overlay. Repeatable. |
+| `--edition=demo` | Run with the demo edition's limits and badge, as the "Windows Demo" export does. |
+| `--trailer=<locale>` | Play the scripted trailer on a 1920×1080 stage (in a temporary profile; no tray icon, no hook). |
+| `--capture=<seconds>\|<path>` | With `--trailer`: save a 1920×1080 still at that moment; the run ends one second after the last one. |
+| `--render-looks=<folder>` | Rasterise the outfits in `store/looks.json` to large PNGs and exit. |
+| `--export-music=<path>` | Write the synthesised music loop as a WAV and continue. |
+| `DESKNEST_UI_SCALE=1.5` | Environment variable: pretend the monitor is scaled, to check the high-DPI layout. |
 | `DESKNEST_USER_DIR=<folder>` | Environment variable, not a flag: redirects the whole save folder. **Always set it for automated runs** so they never touch a real save. |
 
 ## Code conventions

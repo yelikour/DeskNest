@@ -49,6 +49,28 @@ public static class Ui
         }
     }
 
+    // ---- HiDPI -----------------------------------------------------------------
+    /// <summary>Replaces the monitor's scale for tests and trailer recordings; null asks the display server.</summary>
+    public static float? ScaleOverride { get; set; }
+
+    /// <summary>
+    /// Device pixels per design pixel. Godot reports a monitor's scale but scales nothing on its own,
+    /// so every window asks for it once. DESKNEST_UI_SCALE=1.5 previews a high-density screen.
+    /// </summary>
+    public static float Scale(int screen) =>
+        ScaleOverride ?? Math.Clamp(DisplayServer.ScreenGetScale(screen), 0.5f, 4f);
+
+    /// <summary>Lay a window out in design pixels and let Godot scale it to the monitor's density.</summary>
+    public static void ScaleContent(Window window, int screen)
+    {
+        float scale = Scale(screen);
+        window.ContentScaleSize = Vector2I.Zero;
+        window.ContentScaleAspect = Window.ContentScaleAspectEnum.Expand;
+        window.ContentScaleFactor = scale;
+        // At 100 % nothing changes: the mode stays off, so the everyday path is the one that is tested.
+        window.ContentScaleMode = scale > 1f ? Window.ContentScaleModeEnum.CanvasItems : Window.ContentScaleModeEnum.Disabled;
+    }
+
     // ---- theme ---------------------------------------------------------------
     private static Theme? _theme;
 

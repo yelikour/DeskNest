@@ -38,6 +38,8 @@ desktop.ini
 
 # Godot keeps a copy of the project file when it rewrites it
 *.csproj.old
+# Written by tools/trailer.py for the length of a recording only
+override.cfg
 
 # Python
 __pycache__/

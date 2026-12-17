@@ -1,0 +1,11 @@
+{
+  "trailer.c1": { "en": "A tiny friend lives on your desktop.", "zh-CN": "桌面上住着一位小伙伴。", "zh-TW": "桌面上住著一位小夥伴。", "ja": "デスクトップに、小さな相棒がひとり。", "ko": "바탕 화면에 작은 친구가 살아요." },
+  "trailer.c2": { "en": "Pat its head, poke its body, hold to stroke.", "zh-CN": "摸摸头、戳一戳，按住还能顺毛。", "zh-TW": "摸摸頭、戳一戳，按住還能順毛。", "ja": "頭をなでる、体をつつく、長押しでさする。", "ko": "머리를 쓰다듬고, 쿡쿡 찌르고, 길게 눌러 쓸어주세요." },
+  "trailer.c3": { "en": "While you type, they drum along by the taskbar.", "zh-CN": "你打字的时候，它们在任务栏上陪你敲敲打打。", "zh-TW": "你打字的時候，它們在工作列上陪你敲敲打打。", "ja": "タイピングに合わせて、タスクバーでリズムを取ります。", "ko": "타이핑할 때 작업 표시줄에서 함께 두드려요." },
+  "trailer.c4": { "en": "Or tuck into a corner and peek out now and then.", "zh-CN": "也可以缩进屏幕角落，时不时探头看看你。", "zh-TW": "也可以縮進螢幕角落，時不時探頭看看你。", "ja": "画面のすみに隠れて、ときどき顔を出すことも。", "ko": "화면 구석에 숨어 있다가 가끔 얼굴을 내밀기도 해요." },
+  "trailer.c5": { "en": "Pull capsules for hats, hairstyles, outfits and more.", "zh-CN": "扭一扭胶囊机，收集帽子、发型和穿搭。", "zh-TW": "扭一扭膠囊機，收集帽子、髮型和穿搭。", "ja": "カプセルガチャで、帽子や髪型、服を集めよう。", "ko": "캡슐 뽑기로 모자, 헤어스타일, 옷을 모아보세요." },
+  "trailer.c6": { "en": "Dress them up your way.", "zh-CN": "随心换装，搭出你的风格。", "zh-TW": "隨心換裝，搭出你的風格。", "ja": "お気に入りのコーデに着せかえ。", "ko": "취향대로 꾸며 주세요." },
+  "trailer.c7": { "en": "They grow with every hour you spend together.", "zh-CN": "陪伴的每一小时，都会让它们成长。", "zh-TW": "陪伴的每一小時，都會讓它們成長。", "ja": "一緒に過ごすほど、少しずつ成長します。", "ko": "함께한 시간만큼 조금씩 자라요." },
+  "trailer.c8": { "en": "Always there. Never in the way.", "zh-CN": "一直都在，从不打扰。", "zh-TW": "一直都在，從不打擾。", "ja": "いつもそばに。でも、邪魔にはならない。", "ko": "늘 곁에 있지만, 방해되지 않아요." },
+  "trailer.c9": { "en": "A desktop companion for Windows", "zh-CN": "Windows 桌面伙伴", "zh-TW": "Windows 桌面夥伴", "ja": "Windows デスクトップマスコット", "ko": "Windows 바탕 화면 친구" }
+}

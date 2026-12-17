@@ -67,7 +67,10 @@ public sealed partial class Bubble : Control
         _panel.Size = Vector2.Zero;
         Visible = true;
         HideAt = now + seconds;
+        _refit = 3;
     }
+
+    private int _refit;
 
     public void HideNow()
     {
@@ -78,6 +81,13 @@ public sealed partial class Bubble : Control
     /// <summary>Keep above the character's head, in overlay coordinates; slid sideways so it stays on screen.</summary>
     public void Follow(Vector2 headTop, Vector2 offset = default, float viewWidth = 0)
     {
+        // A wrapping label only knows its height once it has its width, so the panel re-fits for a few
+        // frames; otherwise the first bubble of a session keeps the height it had at zero width.
+        if (_refit > 0)
+        {
+            _refit--;
+            _panel.ResetSize();
+        }
         var size = _panel.Size;
         float x = headTop.X - size.X / 2;
         if (viewWidth > 0) x = Math.Clamp(x, 10, Math.Max(10, viewWidth - size.X - 10));

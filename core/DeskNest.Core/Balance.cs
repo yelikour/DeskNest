@@ -5,6 +5,13 @@ public static class Balance
 {
     public const int MaxLevel = 60;
 
+    // ---- demo build -----------------------------------------------------------------------
+    /// <summary>Demo buddies stop levelling here. The save carries over, so upgrading to the full game loses nothing.</summary>
+    public const int DemoMaxLevel = 12;
+    public const int DemoMaxOcs = 4;
+    /// <summary>The capsule machine hands out the two lower rarities in the demo; S and SS wait for the full game.</summary>
+    public static bool AvailableInDemo(PartDef part) => part.Source != ItemSource.Gacha || part.Rarity <= Rarity.R;
+
     public static int ExpToNext(int level) => 40 + 20 * (level - 1);
 
     // ---- idle income -------------------------------------------------------------

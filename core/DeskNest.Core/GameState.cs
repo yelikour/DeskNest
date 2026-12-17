@@ -19,6 +19,12 @@ public sealed class GameState
     public IClock Clock { get; }
     public Rng Rng { get; private set; }
     public IReadOnlyList<InspirationDef> Inspirations { get; private set; } = [];
+    public Edition Edition { get; }
+    /// <summary>Level at which experience stops: lower in the demo.</summary>
+    public int LevelCap => Edition == Edition.Demo ? Balance.DemoMaxLevel : Balance.MaxLevel;
+    /// <summary>False only for gacha pieces the demo keeps back.</summary>
+    public bool IsAvailable(PartDef part) => Edition != Edition.Demo || Balance.AvailableInDemo(part);
+    private IEnumerable<PartDef> PullablePool => Edition == Edition.Demo ? Catalog.GachaPool.Where(IsAvailable) : Catalog.GachaPool;
 
     /// <summary>Raised with the effects of each operation (toasts, floating numbers, lines).</summary>
     public event Action<IReadOnlyList<GameEvent>>? Emitted;
@@ -39,8 +45,9 @@ public sealed class GameState
     public int Revision { get; private set; }
 
     public GameState(SaveData data, Catalog catalog, I18n i18n, IClock clock, Rng rng,
-        IReadOnlyList<InspirationDef> inspirations)
+        IReadOnlyList<InspirationDef> inspirations, Edition edition = Edition.Full)
     {
+        Edition = edition;
         Data = data;
         Catalog = catalog;
         I18n = i18n;
@@ -126,7 +133,7 @@ public sealed class GameState
     {
         Catalog = catalog;
         Inspirations = inspirations;
-        DiscoverableParts = catalog.Parts.Values.Where(p => p.Source != ItemSource.Custom).OrderBy(p => p.Id).ToList();
+        DiscoverableParts = catalog.Parts.Values.Where(p => p.Source != ItemSource.Custom).Where(IsAvailable).OrderBy(p => p.Id).ToList();
         foreach (var oc in Data.Ocs) oc.Colors = Catalog.ResolveColors(oc.Colors);
         // Drop equipped parts that no longer exist (pack removed) and fall back to starter pieces.
         foreach (var oc in Data.Ocs)
@@ -156,7 +163,8 @@ public sealed class GameState
 
     public Oc CreateOc(string name, Mode mode = Mode.Stand)
     {
-        if (Data.Ocs.Count >= Balance.MaxOcs) throw new GameRuleException("error.tooManyOcs");
+        if (Data.Ocs.Count >= (Edition == Edition.Demo ? Balance.DemoMaxOcs : Balance.MaxOcs))
+            throw new GameRuleException(Edition == Edition.Demo ? "error.demoLimit" : "error.tooManyOcs");
         name = name.Trim();
         if (name.Length == 0) name = I18n.T("oc.defaultName", ("n", Data.Ocs.Count + 1));
         if (name.Length > 16) name = name[..16];
@@ -457,6 +465,7 @@ public sealed class GameState
     {
         var part = RequirePart(partId);
         if (part.Source == ItemSource.Custom) throw new GameRuleException("error.itemNotFound");
+        if (!IsAvailable(part)) throw new GameRuleException("error.demoLocked");
         int cost = Balance.CraftCost(part.Rarity);
         if (Data.Currencies.Shards < cost) throw new GameRuleException("error.notEnoughShards");
         Data.Currencies.Shards -= cost;
@@ -477,8 +486,9 @@ public sealed class GameState
         if (available < 3) throw new GameRuleException("error.needThree");
 
         Rarity next = part.Rarity switch { Rarity.N => Rarity.R, Rarity.R => Rarity.S, _ => Rarity.SS };
-        var pool = Catalog.GachaPool.Where(p => p.Slot == part.Slot && p.Rarity == next).ToList();
-        if (pool.Count == 0) pool = Catalog.GachaPool.Where(p => p.Category == part.Category && p.Rarity == next).ToList();
+        if (Edition == Edition.Demo && next > Rarity.R) throw new GameRuleException("error.demoLocked");
+        var pool = PullablePool.Where(p => p.Slot == part.Slot && p.Rarity == next).ToList();
+        if (pool.Count == 0) pool = PullablePool.Where(p => p.Category == part.Category && p.Rarity == next).ToList();
         if (pool.Count == 0) throw new GameRuleException("error.noUpgrade");
 
         int left = CountOwned(partId) - 3;
@@ -550,6 +560,8 @@ public sealed class GameState
             }
         }
 
+        // The pity counters keep ticking in the demo, so a demo player's fiftieth pull still lands in the full game.
+        if (Edition == Edition.Demo && r > Rarity.R) r = Rarity.R;
         if (r >= Rarity.S) pity.SinceS = 0;
         if (r == Rarity.SS) pity.SinceSS = 0;
         return r;
@@ -559,7 +571,7 @@ public sealed class GameState
     {
         for (var r = rarity; r >= Rarity.N; r--)
         {
-            var options = Catalog.GachaPool.Where(p => p.Rarity == r).ToList();
+            var options = PullablePool.Where(p => p.Rarity == r).ToList();
             if (options.Count > 0) return Rng.Pick(options);
             if (r == Rarity.N) break;
         }
@@ -590,6 +602,13 @@ public sealed class GameState
             Emit(EventKind.Gems, 5);
             Emit(EventKind.Milestone, text: key);
         }
+
+        // The demo has a finish line: every piece it offers, discovered at least once.
+        if (Edition == Edition.Demo && !Data.ClaimedMilestones.Contains("demoComplete") && DiscoverableParts.All(p => Data.Discovered.Contains(p.Id)))
+        {
+            Data.ClaimedMilestones.Add("demoComplete");
+            Emit(EventKind.Milestone, text: "demoComplete");
+        }
     }
 
     // ---- currencies & progression --------------------------------------------------
@@ -609,10 +628,10 @@ public sealed class GameState
 
     public void AddExp(Oc oc, int amount)
     {
-        if (amount <= 0 || oc.Level >= Balance.MaxLevel) return;
+        if (amount <= 0 || oc.Level >= LevelCap) return;
         oc.Exp += amount;
         Emit(EventKind.Exp, amount, ocId: oc.Id);
-        while (oc.Level < Balance.MaxLevel)
+        while (oc.Level < LevelCap)
         {
             int need = Balance.ExpToNext(oc.Level);
             if (oc.Exp < need) break;
@@ -624,7 +643,7 @@ public sealed class GameState
             Emit(EventKind.SkillPoints, 1);
             Emit(EventKind.Gems, oc.Level % 5 == 0 ? 3 : 1);
         }
-        if (oc.Level >= Balance.MaxLevel) oc.Exp = 0;
+        if (oc.Level >= LevelCap) oc.Exp = 0;
     }
 
     public void AddFriendship(Oc oc, int amount)
@@ -843,7 +862,7 @@ public sealed class GameState
         AddFriendship(oc, opt.Friendship);
         foreach (var (trait, delta) in opt.Traits) AddTrait(oc, trait, delta);
         AddExp(oc, opt.Exp);
-        if (opt.Item != null && Catalog.Find(opt.Item) is { } gift) AddItem(gift.Id);
+        if (opt.Item != null && Catalog.Find(opt.Item) is { } gift && IsAvailable(gift)) AddItem(gift.Id);
 
         Data.Inspirations.Add(new InspirationRecord { Id = def.Id, OcId = oc.Id, At = Clock.NowMs, Option = optionIndex });
         if (Data.Inspirations.Count > 400) Data.Inspirations.RemoveRange(0, Data.Inspirations.Count - 400);

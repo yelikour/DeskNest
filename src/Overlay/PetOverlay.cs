@@ -19,9 +19,10 @@ public sealed partial class PetOverlay : Node2D
     public Window Host { get; }
 
     private readonly Dictionary<string, PetView> _views = [];
-    private readonly Random _rng = new();
+    private readonly Random _rng;
     private readonly CanvasLayer _ui;
     private readonly InspirationDialog _dialog;
+    private readonly WelcomeCard _welcome;
     private readonly KeystrokeSign _sign;
     private PopupMenu? _menu;
     private double _time;
@@ -40,10 +41,11 @@ public sealed partial class PetOverlay : Node2D
     private double _toastUntil;
     private float _rowLeft, _rowTop;
 
-    public PetOverlay(Window host, int screenIndex)
+    public PetOverlay(Window host, int screenIndex, int? seed = null)
     {
         Host = host;
         ScreenIndex = screenIndex;
+        _rng = new Random(seed ?? System.Security.Cryptography.RandomNumberGenerator.GetInt32(int.MaxValue));
         _ui = new CanvasLayer { Name = "Ui" };
         AddChild(_ui);
         // Everything drawn in the layer goes under one root so the opacity setting can fade it.
@@ -53,6 +55,10 @@ public sealed partial class PetOverlay : Node2D
         _dialog.Chosen += OnDialogChosen;
         _dialog.Dismissed += CloseDialog;
         _uiRoot.AddChild(_dialog);
+        _welcome = new WelcomeCard();
+        _welcome.Dismissed += CloseWelcome;
+        _welcome.StudioRequested += () => { CloseWelcome(); GameApp.Instance.OpenStudio(); };
+        _uiRoot.AddChild(_welcome);
         _sign = new KeystrokeSign();
         _uiRoot.AddChild(_sign);
         GameApp.Instance.State.Emitted += OnGameEvents;
@@ -72,7 +78,93 @@ public sealed partial class PetOverlay : Node2D
 
     public Vector2 ViewSize => GetViewportRect().Size;
 
-    private float GroundY => ViewSize.Y - 4f;
+    public bool ClickThrough => _clickThrough;
+    public bool WelcomeOpen => _welcome.IsOpen;
+
+    private void CloseWelcome()
+    {
+        _welcome.Hide();
+        GameApp.Instance.State.MarkTutorialDone();
+    }
+
+    /// <summary>Where a test should click to dismiss the welcome card: its button, in device pixels.</summary>
+    public bool WelcomeButton(out Vector2I screen)
+    {
+        screen = Vector2I.Zero;
+        if (!_welcome.IsOpen) return false;
+        return ToScreen(_welcome.Position + _welcome.Size - new Vector2(60, 28), out screen);
+    }
+
+    public string MenuInfo => _menu?.Visible != true ? "-" : $"{_menu.Size} pos={_menu.Position} native={!Host.GuiEmbedSubwindows}";
+
+    /// <summary>Where a test should click to hit the first buddy: its centre in device pixels.</summary>
+    public bool PetCentre(out Vector2I screen)
+    {
+        screen = Vector2I.Zero;
+        var v = _views.Values.FirstOrDefault(x => x.Oc != null);
+        if (v == null) return false;
+        return ToScreen(v.Bounds.GetCenter(), out screen);
+    }
+
+    /// <summary>Centre of a context-menu entry (by command name) in device pixels. False when the menu is closed.</summary>
+    public bool MenuItemAt(string command, out Vector2I screen)
+    {
+        screen = Vector2I.Zero;
+        if (_menu?.Visible != true || !Enum.TryParse<Cmd>(command, true, out Cmd cmd)) return false;
+        int index = _menu.GetItemIndex((int)cmd);
+        if (index < 0) return false;
+        // Rows stack downwards from the panel's inner edge, mirroring PopupMenu's own layout.
+        float text = _menu.GetThemeFont("font").GetHeight(_menu.GetThemeFontSize("font_size"));
+        float y = _menu.GetThemeStylebox("panel").GetMargin(Godot.Side.Top);
+        for (int i = 0; i < index; i++)
+        {
+            float row = _menu.IsItemSeparator(i) ? _menu.GetThemeStylebox("separator").GetMinimumSize().Y : text;
+            y += row + _menu.GetThemeConstant("v_separation");
+        }
+        return ToScreen(_menu.Position + new Vector2(_menu.Size.X / 2, y + text / 2), out screen);
+    }
+
+    /// <summary>Window-relative design pixels → absolute device pixels, for probes that post Win32 mouse messages.</summary>
+    private bool ToScreen(Vector2 local, out Vector2I screen)
+    {
+        screen = Vector2I.Zero;
+        if (!Host.Visible) return false;
+        screen = (Vector2I)(local * Ui.Scale(ScreenIndex)) + DisplayServer.WindowGetPosition(_winId);
+        return true;
+    }
+
+    private float GroundY => ViewSize.Y - 4f - GroundOffset;
+
+    /// <summary>Space kept free under the buddies' feet; recordings reserve it for their painted taskbar.</summary>
+    public float GroundOffset { get; set; }
+
+    /// <summary>Recordings drive every move themselves, so idle life stays out of the picture.</summary>
+    public bool Scripted { get; set; }
+
+    /// <summary>Recordings blank every card and bubble for their title card; the buddies stay visible.</summary>
+    public bool UiHidden
+    {
+        set
+        {
+            _uiRoot.Visible = !value;
+            if (value) foreach (var v in _views.Values) v.HideBubble();
+        }
+    }
+
+    /// <summary>Extra room between toasts and the bottom edge; recordings lift them over a buddy at the taskbar.</summary>
+    public float ToastLift { get; set; }
+
+    public PetView? PrimaryPet => _views.Values.FirstOrDefault(v => v.Oc != null);
+
+    /// <summary>For recordings: the same pat or poke the pointer would give.</summary>
+    public void TrailerTouch(bool head)
+    {
+        if (PrimaryPet is not { Oc: { } oc } v) return;
+        if (head) Pat(v, oc); else Poke(v, oc);
+    }
+
+    /// <summary>For recordings: where a pat (head) or poke (body) lands, in window coordinates.</summary>
+    public Vector2 TouchPoint(bool head) => PrimaryPet?.TouchPoint(head) ?? ViewSize / 2;
 
     public override void _Process(double delta)
     {
@@ -86,6 +178,7 @@ public sealed partial class PetOverlay : Node2D
         foreach (var v in _views.Values) v.Advance(delta, reduce, _rng);
         StrokeWhileHeld();
         if (_dialog.IsOpen && _dialog.Target != null) _dialog.Follow(_dialog.Target, ViewSize);
+        if (_welcome.IsOpen) _welcome.Place(ViewSize);
         UpdateSign();
         DripIdleCoins();
         UpdateToast();
@@ -255,15 +348,20 @@ public sealed partial class PetOverlay : Node2D
         var st = GameApp.Instance.State;
         if (!_hintShown && GameApp.Instance.FirstRunHintOcId is { } hintId && _views.TryGetValue(hintId, out var hintView) && hintView.Oc != null)
         {
+            // First run: the buddy says hello and a card explains the basics until it is dismissed.
             _hintShown = true;
             hintView.Say(st.I18n.Fill("line.welcome", hintView.Oc, Mood.Happy), 14);
             hintView.NextIdleAt = _time + 16;
-            st.MarkTutorialDone();
+            if (!GameApp.Instance.InTrailer) _welcome.ShowCard(st.I18n);
+            else st.MarkTutorialDone();
         }
+        if (_welcome.IsOpen && GameApp.Instance.FirstRunHintOcId is { } welcomeId && !_views.ContainsKey(welcomeId))
+            _welcome.Hide(); // the buddy it belongs to is gone; the card returns on the next launch
         foreach (var v in _views.Values)
         {
             bool held = _press == v;
             v.Paused = held || _dialog.Target == v;
+            if (Scripted) continue;
 
             if (v.Oc is not { } oc)
             {
@@ -507,9 +605,9 @@ public sealed partial class PetOverlay : Node2D
         Add(_menu, tr.T("menu.settings"), (int)Cmd.Settings);
         Add(_menu, tr.T("menu.quit"), (int)Cmd.Quit);
 
-        // Native popups are placed in screen coordinates; embedded ones relative to the window.
+        // Native popups are placed in screen coordinates (device pixels); embedded ones relative to the window.
         Vector2I at = (Vector2I)pos;
-        if (!Host.GuiEmbedSubwindows) at += DisplayServer.WindowGetPosition(_winId);
+        if (!Host.GuiEmbedSubwindows) at = (Vector2I)(pos * Ui.Scale(ScreenIndex)) + DisplayServer.WindowGetPosition(_winId);
         _menu.Position = at;
         _menu.Popup();
         GetViewport().SetInputAsHandled();
@@ -528,6 +626,7 @@ public sealed partial class PetOverlay : Node2D
     private PopupMenu CreateMenu()
     {
         var menu = new PopupMenu { Theme = Ui.Theme };
+        Ui.ScaleContent(menu, ScreenIndex);
         menu.IdPressed += OnMenuCommand;
         AddChild(menu);
         return menu;
@@ -750,7 +849,7 @@ public sealed partial class PetOverlay : Node2D
         }
         float left = (float)(_toastUntil - _time);
         _toast.Modulate = new Color(1, 1, 1, left < 0.6f ? left / 0.6f : 1);
-        _toast.Position = new Vector2((ViewSize.X - _toast.Size.X) / 2, ViewSize.Y - _toast.Size.Y - 84);
+        _toast.Position = new Vector2((ViewSize.X - _toast.Size.X) / 2, ViewSize.Y - _toast.Size.Y - 84 - ToastLift);
     }
 
     // ---- keystrokes --------------------------------------------------------------------------
@@ -774,7 +873,10 @@ public sealed partial class PetOverlay : Node2D
 
     private bool InteractiveAt(Vector2 p)
     {
-        if (_press != null || _dialog.IsOpen) return true;
+        // An open context menu reaches well beyond the buddy it belongs to, so the whole layer takes
+        // clicks until the menu closes; otherwise entries past the buddy's outline would fall through.
+        if (_press != null || _dialog.IsOpen || _menu?.Visible == true) return true;
+        if (_welcome.IsOpen && _welcome.GetGlobalRect().HasPoint(p)) return true;
         return _views.Values.Any(v => v.Peek > 0.2 && v.HitTest(p));
     }
 
@@ -786,9 +888,17 @@ public sealed partial class PetOverlay : Node2D
         WindowChrome.SetClickThrough(_hwnd, _clickThrough);
     }
 
+    private bool _taskbarShown;
+
     public void ApplySettings()
     {
-        WindowChrome.SetTopmost(_hwnd, GameApp.Instance.State.Data.Settings.AlwaysOnTop);
+        var settings = GameApp.Instance.State.Data.Settings;
+        WindowChrome.SetTopmost(_hwnd, settings.AlwaysOnTop);
+        if (_taskbarShown != settings.ShowInTaskbar)
+        {
+            _taskbarShown = settings.ShowInTaskbar;
+            WindowChrome.SetTaskbarButton(_hwnd, _taskbarShown);
+        }
         var fade = new Color(1, 1, 1, GameApp.Instance.State.Data.Settings.Opacity);
         Modulate = fade;
         _uiRoot.Modulate = fade;

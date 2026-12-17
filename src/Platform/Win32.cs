@@ -18,7 +18,7 @@ internal static class Win32
 
     public const uint SwpNoSize = 0x0001, SwpNoMove = 0x0002, SwpNoZOrder = 0x0004, SwpNoActivate = 0x0010, SwpFrameChanged = 0x0020;
 
-    public const uint SwHide = 0, SwShow = 5, SwMinimize = 6, SwRestore = 9;
+    public const uint SwHide = 0, SwShowNoActivate = 4, SwShow = 5, SwMinimize = 6, SwRestore = 9;
 
     [StructLayout(LayoutKind.Sequential)]
     public struct Point
@@ -94,6 +94,9 @@ internal static class Win32
     public static extern IntPtr GetForegroundWindow();
 
     [DllImport("user32.dll")]
+    public static extern IntPtr GetWindow(IntPtr hWnd, uint command);
+
+    [DllImport("user32.dll")]
     public static extern uint GetDpiForWindow(IntPtr hWnd);
 
     // ---- low level keyboard hook ----
@@ -167,8 +170,11 @@ internal static class Win32
 
     public const uint WmDestroy = 0x0002;
     public const uint WmApp = 0x8000;
+    public const uint WmMouseMove = 0x0200;
+    public const uint WmLButtonDown = 0x0201;
     public const uint WmLButtonUp = 0x0202;
-    public const uint WmRButtonUp = 0x0204;
+    public const uint WmRButtonDown = 0x0204;
+    public const uint WmRButtonUp = 0x0205;
     public const uint WmLButtonDblClk = 0x0203;
     public const uint WmNcRButtonUp = 0x00A5;
     public const uint CsDblClks = 0x0008;

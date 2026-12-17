@@ -165,6 +165,9 @@ public sealed partial class PetView : Node2D
 
     public bool HitTest(Vector2 point) => Bounds.HasPoint(point);
 
+    /// <summary>Where a pat lands (the face) or a poke (the chest).</summary>
+    public Vector2 TouchPoint(bool head) => Pos + new Vector2(0, head ? Rig.HeadTop * 0.72f : Rig.HeadTop + 64f) * Size;
+
     public bool IsHead(Vector2 point) => Rig.IsHeadPoint((point - Pos) / Size);
 
     public void Say(string text, double seconds) => Bubble.ShowText(text, Anim.Now, seconds);

@@ -108,7 +108,7 @@ public sealed class TrayIcon : IDisposable
             {
                 _commands.Enqueue(OpenCommand);
             }
-            else if (mouse is Win32.WmRButtonUp or Win32.WmNcRButtonUp)
+            else if (mouse is Win32.WmRButtonDown or Win32.WmNcRButtonUp)
             {
                 ShowMenu(hWnd);
             }

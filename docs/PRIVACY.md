@@ -33,6 +33,11 @@ Everything lives in `%APPDATA%\DeskNest\`:
 | `save.json` (plus `.bak`) | Your buddies, their looks and progress, currencies, inventory, settings. No personal data beyond the names you type for your buddies. |
 | `custom-parts/*.png` | Images you uploaded as custom pieces. |
 | `packs/` | Extra art packs you installed yourself. |
+| `logs/` | Engine logs from the last five runs: start-up lines, warnings, errors. They contain your user name (in the save path) and nothing about what you type. |
+
+The background music is synthesised by the program itself when it starts; no audio is
+downloaded or read. The `--trailer` recording mode plays in a temporary profile of its own and
+never reads or writes your save.
 
 Custom pieces are only created when you upload an image. Exporting a save (Settings → Export
 save…) writes a copy wherever you choose; nothing is sent anywhere.

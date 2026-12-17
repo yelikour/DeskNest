@@ -235,7 +235,7 @@ public sealed partial class DressUpView : TabView
         col.CustomMinimumSize = new Vector2(340, 0);
         var stage = new PanelContainer();
         stage.AddThemeStyleboxOverride("panel", Ui.Card());
-        _preview = new PreviewRig(App.Art, State.Catalog.Base, new Vector2(320, 350));
+        _preview = new PreviewRig(App.Art, State.Catalog.Base, new Vector2(320, 300));
         _preview.SetLook(oc.Slots, oc.Colors, State.Catalog);
         stage.AddChild(_preview);
         col.AddChild(stage);
@@ -250,7 +250,6 @@ public sealed partial class DressUpView : TabView
         col.AddChild(SwatchRow("hair", pal.Hair, oc, TintChannel.Hair));
         col.AddChild(SwatchRow("eye", pal.Eye, oc, TintChannel.Eye));
         col.AddChild(SwatchRow("accent", pal.Accent, oc, TintChannel.Accent));
-        col.AddChild(Hint(T("dressup.colourHint")));
         col.AddChild(BuildCustomCard());
         return col;
     }
@@ -263,8 +262,8 @@ public sealed partial class DressUpView : TabView
         name.SizeFlagsVertical = SizeFlags.ShrinkCenter;
         row.AddChild(name);
         var wrap = new HFlowContainer { SizeFlagsHorizontal = SizeFlags.ExpandFill };
-        wrap.AddThemeConstantOverride("h_separation", 6);
-        wrap.AddThemeConstantOverride("v_separation", 6);
+        wrap.AddThemeConstantOverride("h_separation", 4);
+        wrap.AddThemeConstantOverride("v_separation", 4);
         for (int i = 0; i < colors.Count; i++)
         {
             int index = i;
@@ -275,7 +274,7 @@ public sealed partial class DressUpView : TabView
                 TintChannel.Eye => oc.Colors.Eye == i,
                 _ => oc.Colors.Accent == i,
             };
-            var b = new Button { ToggleMode = true, ButtonPressed = on, FocusMode = FocusModeEnum.None, CustomMinimumSize = new Vector2(34, 28), TooltipText = T("palette." + key) };
+            var b = new Button { ToggleMode = true, ButtonPressed = on, FocusMode = FocusModeEnum.None, CustomMinimumSize = new Vector2(30, 28), TooltipText = T("palette." + key) + "\n" + T("dressup.colourHint") };
             var c = Color.FromHtml(colors[i]);
             var normal = Ui.StyleFlat(c, 8); normal.BorderColor = on ? Ui.InkStrong : c.Darkened(0.2f); normal.BorderWidthLeft = normal.BorderWidthTop = normal.BorderWidthRight = normal.BorderWidthBottom = on ? 3 : 1;
             b.AddThemeStyleboxOverride("normal", normal);

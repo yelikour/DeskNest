@@ -111,6 +111,7 @@ when dirty), tray refresh, and the command-line automation flags listed in
 | `KeyboardHook.cs` | A `WH_KEYBOARD_LL` hook on its own thread with its own message loop. **Privacy by construction**: the callback reduces each event to a `bool` (left or right half of the keyboard) plus its timing, and pushes that into a queue. The virtual-key code is never written anywhere. Injected events are ignored. |
 | `TrayIcon.cs` | `Shell_NotifyIconW` with a hidden message-only window on its own thread; menu choices are queued and drained on the main thread. |
 | `AutoStart.cs` | The per-user Run registry key. |
+| `SingleInstance.cs` | A named mutex per profile and edition; the key hashes the profile folder so test profiles do not block the real one. |
 
 ## 2. Threading
 
@@ -161,8 +162,50 @@ editor, which is also how players install extra packs.
   offline income, string lookup, and the integrity of the shipped data files (every inspiration
   has text in every language, every language covers exactly the same keys).
 - The application has automation flags (`--smoke-test`, `--screenshot`, `--studio`, `--mode`,
-  `--demo`, `--import-png`, `--debug-layout`) used to verify the real windows without touching
-  the mouse; `DESKNEST_USER_DIR` redirects the save so these runs never touch a real one.
+  `--demo`, `--import-png`, `--debug-layout`, `--click`) used to verify the real windows without
+  touching the mouse; `DESKNEST_USER_DIR` redirects the save so these runs never touch a real one.
+  `--click` posts real Win32 mouse messages, so the context menu and the welcome card are
+  checked through the same path a pointer takes.
+
+## 5.1 Editions
+
+`GameState.Edition` is `Full` or `Demo`. The demo is the same binary with one feature switch
+(`demo` in the export preset, or `--edition=demo`): `LevelCap`, `IsAvailable` and the capsule
+pool narrow to `Balance.DemoMaxLevel`, `DemoMaxOcs` and pieces up to Rare, and `CheckMilestones`
+ends with a finish line. Both editions read the same save, so the full game picks up where the
+demo stopped.
+
+## 5.2 Windows, density and scale
+
+Godot reports a monitor's scale but scales nothing by itself. `Ui.ScaleContent` therefore lays
+every window out in design pixels and sets `ContentScaleFactor` to the monitor's scale (overridden
+by `DESKNEST_UI_SCALE` for tests), so text stays crisp and layouts never change. The studio and
+the overlays are native windows of their own (the overlay must be click-through except on the
+characters, which an embedded window could never be); the context menu is embedded in its
+overlay, and while it is open the overlay takes clicks everywhere, or its lower entries would
+fall through to the desktop.
+
+## 5.3 Music
+
+`src/App/Music.cs` synthesises an eight-bar lo-fi loop (chords, bass, a pentatonic melody,
+drums, vinyl noise) on a worker thread into one 16-bit stereo buffer with every tail wrapped
+around the loop point, then plays it as a forward-looping `AudioStreamWav`. Nothing is read from
+disk and no audio file ships. `--export-music=<path>` writes the loop as a WAV so it can be
+measured.
+
+## 5.4 Trailer mode and store art
+
+`--trailer=<locale>` replaces the desktop with a painted 1920×1080 stage and hands control to
+`src/Trailer/TrailerDirector.cs`: a list of cues at fixed times that pat the buddy, switch
+modes, type, open the studio (embedded in the stage for the recording) and press its buttons
+by finding them by text. A scripted pointer stands in for the player's hand; it is drawn in a
+canvas layer that moves into whichever window is on top (the studio's own while the studio is
+open), because embedded windows are drawn above every canvas layer of the stage. Dice are
+seeded, idle behaviour is switched off and the run plays in a
+temporary profile, so every recording is identical. `tools/trailer.py` drives Godot's movie
+maker (PNG frames plus a WAV) and encodes the result. `--render-looks` goes through
+`PackLoader.Compose` at four times the in-game resolution to give `tools/store_art.py` the
+characters it composes the store capsules from.
 
 ## 6. Known limitations
 

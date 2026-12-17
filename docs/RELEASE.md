@@ -183,9 +183,9 @@ python tools/steam/prepare.py --edition demo --app <Demo App ID> --depot <Demo D
    git tag -a v<版本> -m "DeskNest <版本>"
    git push -u origin main --tags
 
-   # Release 说明取变更日志最上面一节；附件是两个 zip、两条预告片和校验值
+   # Release 说明取变更日志最上面一节；附件是两个 zip、两条预告片和校验值（只写文件名，下载后可直接校验）
    awk '/^## /{n++} n==1' CHANGELOG.md > build/release-notes.md
-   sha256sum build/*.zip > build/SHA256SUMS.txt
+   (cd build && sha256sum DeskNest-*.zip > SHA256SUMS.txt)
    gh release create v<版本> build/DeskNest-*.zip build/trailer/*/DeskNest-trailer-*.mp4 build/SHA256SUMS.txt \
        --title "DeskNest <版本>" --notes-file build/release-notes.md
    ```
